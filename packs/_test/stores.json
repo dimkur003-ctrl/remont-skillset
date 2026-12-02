@@ -1,0 +1,41 @@
+{
+ "about": "Synthetic store list for core tests. The store is fictional.",
+ "method": "web_search",
+ "strip_params": [
+  "utm_*",
+  "trk"
+ ],
+ "defaults": {
+  "query": "{title} {dims} buy {city}",
+  "price": "Card price.",
+  "unit": "Unit next to the price.",
+  "pack": "Specs.",
+  "dims": "Specs."
+ },
+ "stores": [
+  {
+   "id": "brickville",
+   "title": "Brickville",
+   "domain": "brickville.example",
+   "tier": "primary",
+   "sections": [
+    "finish_materials",
+    "rough_materials",
+    "doors",
+    "plumbing",
+    "electrical",
+    "lighting",
+    "furniture",
+    "appliances"
+   ],
+   "query": "site:brickville.example {title} {dims}",
+   "price": "Card price for the chosen town.",
+   "unit": "Per piece or per box.",
+   "pack": "Box contents in the specs.",
+   "dims": "Specs table.",
+   "watch": [
+    "Fictional store: do not open."
+   ]
+  }
+ ]
+}

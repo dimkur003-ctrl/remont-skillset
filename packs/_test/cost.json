@@ -1,0 +1,285 @@
+{
+ "about": "Synthetic cost part for core tests. Numbers differ from the ru pack on purpose.",
+ "sections": [
+  {
+   "id": "works",
+   "title": "Labour"
+  },
+  {
+   "id": "rough_materials",
+   "title": "Rough materials"
+  },
+  {
+   "id": "finish_materials",
+   "title": "Finish materials"
+  },
+  {
+   "id": "doors",
+   "title": "Doors"
+  },
+  {
+   "id": "plumbing",
+   "title": "Plumbing"
+  },
+  {
+   "id": "electrical",
+   "title": "Electrical"
+  },
+  {
+   "id": "lighting",
+   "title": "Lighting"
+  },
+  {
+   "id": "furniture",
+   "title": "Furniture"
+  },
+  {
+   "id": "appliances",
+   "title": "Appliances"
+  }
+ ],
+ "types": {
+  "work": "labour",
+  "material": "material",
+  "product": "product"
+ },
+ "statuses": {
+  "draft": "no price",
+  "candidate": "options found",
+  "chosen": "chosen",
+  "stale": "recheck"
+ },
+ "priorities": {
+  "must": "must",
+  "want": "want",
+  "later": "later"
+ },
+ "waste": {
+  "by_kind": {
+   "floor": 0.2,
+   "wall": 0.25,
+   "ceiling": 0.3,
+   "baseboard": 0.15
+  },
+  "tile": 0.33,
+  "default": 0.5
+ },
+ "openings": {
+  "min_deduct_width": 750
+ },
+ "reveals": {
+  "window": {
+   "depth": 200,
+   "sides": [
+    "left",
+    "right",
+    "top"
+   ]
+  },
+  "door": null,
+  "opening": {
+   "depth": "wall",
+   "sides": [
+    "left",
+    "right"
+   ]
+  }
+ },
+ "baseboard": {
+  "deduct": [
+   "door"
+  ],
+  "unassigned_line": false
+ },
+ "number_format": {
+  "decimal": ".",
+  "thousands": ","
+ },
+ "price_max_age_days": 7,
+ "dims_tolerance_mm": 5,
+ "reserve": {
+  "share": 0.2,
+  "source": "test"
+ },
+ "works": [
+  {
+   "id": "partition_demolish",
+   "title": "Demolish partitions",
+   "measure": "partition_demolish",
+   "unit": "m2",
+   "reference": "demo"
+  },
+  {
+   "id": "partition_build",
+   "title": "Build partitions",
+   "measure": "partition_build",
+   "unit": "m2",
+   "reference": null
+  },
+  {
+   "id": "el_points",
+   "title": "Electrical points",
+   "measure": "points",
+   "count": "points",
+   "unit": "pcs",
+   "kinds": [
+    "socket",
+    "socket_power",
+    "switch"
+   ],
+   "reference": null
+  },
+  {
+   "id": "finish",
+   "measure": "finish",
+   "variants": [
+    {
+     "match": {
+      "tile": true
+     },
+     "title": "Tiling: {name}",
+     "reference": "tiling"
+    },
+    {
+     "match": {},
+     "title": "Finishing: {name}",
+     "reference": null
+    }
+   ]
+  }
+ ],
+ "references": {
+  "tiling": {
+   "price": 11,
+   "unit": "m2",
+   "currency": "TST",
+   "year": 2020,
+   "scope": "test",
+   "source": "Test Survey",
+   "url": "https://survey.example/tiling",
+   "quality": "synthetic"
+  },
+  "demo": {
+   "price": 7,
+   "unit": "m2",
+   "currency": "TST",
+   "year": 2020,
+   "scope": "test",
+   "source": "Test Survey",
+   "quality": "synthetic"
+  }
+ },
+ "work_price_sources": {
+  "order": [
+   "Contractor quote"
+  ],
+  "query": "{title} price per {unit} {city}"
+ },
+ "rough_materials": [
+  {
+   "id": "partition_material",
+   "title": "Partition blocks",
+   "measure": "partition_build",
+   "unit": "m2",
+   "rate": 1,
+   "waste": 0.05
+  },
+  {
+   "id": "tile_adhesive",
+   "title": "Tile adhesive",
+   "measure": "tile_area",
+   "unit": "kg",
+   "rate": 4.5,
+   "waste": 0.1
+  },
+  {
+   "id": "cable",
+   "title": "Cable",
+   "measure": "manual",
+   "unit": "m",
+   "rate": null,
+   "note": "No routes in the model."
+  }
+ ],
+ "titles": {
+  "baseboard_unassigned": "Baseboard (no material)",
+  "frame": "Frame, {n} gang",
+  "mechanism": "{name} insert",
+  "mechanism_wet": "{name} insert, splash-proof",
+  "light": "{name} / {room}",
+  "door": "Door {w}x{h}",
+  "door_entrance": "Entrance door {w}x{h}",
+  "item_dims": "{w}x{d}x{h} cm",
+  "tile_dims": "{w}x{h} mm"
+ },
+ "texts": {
+  "report_title": "Estimate",
+  "date": "Date",
+  "city": "City",
+  "city_unknown": "no city",
+  "stores": "Stores",
+  "model": "Model",
+  "revision": "rev",
+  "summary": "Summary",
+  "section": "Section",
+  "lines": "Lines",
+  "sum": "Sum",
+  "no_price": "Unpriced",
+  "total": "Total",
+  "total_incomplete": "Total of priced lines (incomplete)",
+  "incomplete": "Incomplete total: {n} of {all} lines have no price and are not included.",
+  "complete": "Every line has a price.",
+  "stale": "Lines to recheck: {n}. The model changed or the price is older than {days} days.",
+  "by_priority": "By priority",
+  "budget": "Brief budget",
+  "budget_range": "{min} to {max}",
+  "budget_below": "below the range",
+  "budget_within": "within the range",
+  "budget_above": "above the range by {over}",
+  "budget_incomplete": "Preliminary: the total is incomplete.",
+  "budget_none": "No budget in the brief.",
+  "reserve": "Contingency {pct} % (not in total)",
+  "reference_total": "Labour reference (not in total)",
+  "col_n": "#",
+  "col_title": "Item",
+  "col_net": "Net",
+  "col_waste": "Waste",
+  "col_buy": "To buy",
+  "col_price": "Price",
+  "col_sum": "Sum",
+  "col_source": "Price source",
+  "col_status": "Status",
+  "col_note": "Note",
+  "link": "link",
+  "packs": "packs",
+  "qty_unknown": "quantity unknown",
+  "price_unknown": "n/a",
+  "price_on": "price on {date}",
+  "reference": "reference {price} per {unit} ({source}, {year})",
+  "candidates": "Options",
+  "chosen_mark": "chosen",
+  "dims": "Size",
+  "dims_differs": "size differs from the model",
+  "assumption": "assumption",
+  "override": "quantity set by hand",
+  "orphan": "object is gone from the model",
+  "caveats": "Caveats",
+  "caveat_prices": "Prices are as of the date shown and are not an offer.",
+  "caveat_stock": "Stock was not checked.",
+  "caveat_works": "Labour is a rough reference or not priced.",
+  "caveat_rough": "Rough materials are counted only where a rate is known.",
+  "caveat_delivery": "Delivery is not included.",
+  "caveat_replace": "Not a substitute for engineering design.",
+  "stale_model": "model changed",
+  "stale_price": "price older than {days} days",
+  "source_user": "told by the owner",
+  "source_contractor": "contractor quote",
+  "source_market_estimate": "market reference",
+  "source_store_page": "store page"
+ },
+ "units": {
+  "kg": "kg",
+  "l": "L",
+  "pack": "box"
+ }
+}

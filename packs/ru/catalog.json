@@ -1,0 +1,183 @@
+{
+ "about": "Типовые габариты предметов и зоны обслуживания для расстановки. Источник — research/03-ergonomics.md, разделы 2 и 3. Здесь только числа из исследования: вида предмета без записи или без поля sizes в каталоге нет — размер берите из карточки товара или спрашивайте у пользователя.",
+ "units": "mm",
+ "fields": "sizes: w — размер вдоль лицевой стороны, d — глубина, h — высота. service: зона обслуживания; rule — правило, которое её проверяет (числа совпадают с rules.json). confidence: primary — сверено с документом, secondary — по пересказу, memory — по памяти или экспертная практика.",
+ "items": {
+  "bed": {
+   "sizes": [
+    {"name": "спальное место на одного, минимум", "w": 800, "d": 2000, "source": "СП 31-107-2004 п. 6.1.7", "confidence": "primary"},
+    {"name": "двуспальная, минимум: два места по 80 см", "w": 1600, "d": 2000, "source": "СП 31-107-2004 п. 6.1.7 (два спальных места)", "confidence": "primary"},
+    {"name": "подростковая", "w": 800, "d": 1900, "source": "экспертная практика: 160–190×80 см", "confidence": "memory"},
+    {"name": "взрослая, закладывать место на вырост", "w": 900, "d": 2000, "source": "экспертная практика", "confidence": "memory"}
+   ],
+   "service": [
+    {"zone": "side", "min": 500, "recommended": 700, "rule": "BED-02", "note": "проход хотя бы с одной стороны; у двуспальной — с обеих (BED-02D, желательно 75 см)"},
+    {"zone": "window", "min": 500, "rule": "BED-03", "note": "от окна до торца 50 см, до длинной стороны 70 см"}
+   ],
+   "note": "Лицевая сторона кровати в модели — изножье: изголовье у стены."
+  },
+  "crib": {
+   "sizes": [{"name": "детская кроватка", "w": 600, "d": 1200, "source": "экспертная практика", "confidence": "memory"}],
+   "service": [{"zone": "side", "min": 500, "note": "место под кроватку рядом с кроватью родителей с проходом 50 см", "source": "экспертная практика; СП 31-107-2004 п. 6.1.7", "confidence": "memory"}]
+  },
+  "wardrobe": {
+   "sizes": [{"name": "шкаф для одежды, глубина", "d": 600, "source": "СП 31-107-2004 п. 6.1.17", "confidence": "primary"}],
+   "service": [{"zone": "front", "min": 500, "recommended": 700, "rule": "STO-05", "note": "50 см для раздвижных дверей, 70 см для распашных дверей и ящиков"}],
+   "capacity": {"front_per_person": 800, "rule": "STO-01", "source": "СП 31-107-2004 п. 6.1.17", "confidence": "primary"},
+   "inside": {"rod_top_max": 1900, "top_drawer_max": 1250, "shelf_pitch_min": 170, "linen_compartment": [400, 460], "source": "ГОСТ 13025.1-85 пп. 2.3, 3, 7, табл. 1", "confidence": "primary"}
+  },
+  "dresser": {
+   "service": [{"zone": "front", "min": 500, "recommended": 700, "rule": "STO-05", "note": "для ящиков нужно 70 см"}]
+  },
+  "storage": {
+   "service": [{"zone": "front", "min": 500, "recommended": 700, "rule": "STO-05"}],
+   "capacity": {"area_m2_flat_1_2_rooms": 0.6, "area_m2_flat_3_5_rooms": 1.0, "area_m2_flat_6_rooms": 1.5, "rule": "STO-02", "source": "СП 31-107-2004 п. 6.1.17; СП 54.13330.2022 п. 5.3", "confidence": "primary"},
+   "inside": {"mezzanine_bottom_min": 2100, "source": "СП 31-107-2004 п. 6.1.17", "confidence": "primary"}
+  },
+  "bookcase": {
+   "service": [{"zone": "front", "min": 500, "recommended": 700, "rule": "STO-05"}],
+   "inside": {"shelf_pitch": [180, 390], "depth": [140, 440], "source": "ГОСТ 13025.1-85 табл. 2, 3", "confidence": "primary"}
+  },
+  "sofa": {
+   "service": [{"zone": "front", "min": 300, "recommended": 400, "rule": "LIV-01", "note": "зазор до журнального стола"}]
+  },
+  "armchair": {
+   "service": [
+    {"zone": "front", "min": 300, "recommended": 400, "rule": "LIV-01", "note": "зазор до журнального стола"},
+    {"zone": "around", "min": 200, "note": "сзади и по бокам кресла", "source": "СП 31-107-2004 п. 6.1.12", "confidence": "primary"}
+   ]
+  },
+  "tv": {
+   "service": [
+    {"zone": "viewing", "min": 2500, "max": 3000, "note": "значение времён кинескопных телевизоров, справочно", "source": "СП 31-107-2004 п. 6.1.12", "confidence": "primary"},
+    {"zone": "viewing_by_diagonal", "min_factor": 1.2, "max_factor": 1.6, "note": "расстояние до экрана в диагоналях: 1,6 при угле обзора 30°, 1,2 при 40°", "source": "рекомендации SMPTE и THX, пересчёт (по памяти)", "confidence": "memory"}
+   ]
+  },
+  "dining_table": {
+   "sizes": [{"name": "основной стол семьи, длина не меньше", "w": 1200, "source": "ГОСТ 13025.3-85 п. 2", "confidence": "primary"}],
+   "seat": {"width": 600, "width_kitchen_min": 500, "rule": "DIN-07", "source": "СП 31-107-2004 п. 6.1.12; ГОСТ 13025.3-85 п. 2.1", "confidence": "primary"},
+   "service": [
+    {"zone": "around", "min": 600, "note": "от края стола до стены или мебели: 60, 70 и 80 см при одном, двух и трёх стульях в ряду", "rule": "DIN-07", "source": "СП 31-107-2004 п. 6.1.12", "confidence": "primary"},
+    {"zone": "around_with_passage", "min": 810, "recommended": 910, "comfort": 1120, "note": "81 см — без прохода за сидящим, 91 см — протиснуться, 112 см — свободно пройти", "source": "NKBA Kitchen G8 (по пересказу)", "confidence": "secondary"}
+   ]
+  },
+  "desk": {
+   "sizes": [
+    {"name": "минимум", "w": 800, "d": 500, "source": "ГОСТ 13025.3-85 табл. 2", "confidence": "primary"},
+    {"name": "для ноутбука и монитора", "w": 1200, "d": 600, "source": "экспертная практика", "confidence": "memory"},
+    {"name": "комфорт", "w": 1400, "d": 800, "source": "экспертная практика", "confidence": "memory"}
+   ],
+   "service": [
+    {"zone": "front", "min": 600, "recommended": 800, "rule": "WRK-05", "note": "место, чтобы отодвинуть кресло и встать"},
+    {"zone": "window", "max": 1000, "rule": "WRK-04", "note": "стол не дальше 100 см от окна"}
+   ],
+   "inside": {"knee_depth_min": 400, "source": "ГОСТ 13025.3-85 п. 3.1", "confidence": "primary"}
+  },
+  "kitchen_base": {
+   "sizes": [{"name": "нижние шкафы", "d": 600, "h": 850, "source": "ГОСТ 13025.1-85 п. 10, табл. 6 (высота 85–90 см)", "confidence": "primary"}],
+   "service": [{"zone": "front", "min": 1000, "recommended": 1200, "rule": "KIT-03"}],
+   "inside": {"countertop_height": [850, 900], "plinth_height_min": 80, "plinth_recess_min": 50, "source": "ГОСТ 13025.1-85 табл. 6", "confidence": "primary"}
+  },
+  "kitchen_wall": {
+   "inside": {"top_shelf_max": 1900, "source": "ГОСТ 13025.1-85 табл. 6", "confidence": "primary"},
+   "service": [{"zone": "above_countertop", "min": 380, "note": "просвет между столешницей и навесными шкафами", "source": "NKBA Kitchen G25 (по пересказу)", "confidence": "secondary"}]
+  },
+  "kitchen_island": {
+   "service": [{"zone": "around", "min": 1000, "recommended": 1200, "rule": "KIT-04"}]
+  },
+  "stove": {
+   "service": [
+    {"zone": "front", "min": 1000, "rule": "KIT-18", "note": "для газовой плиты — до противоположной стены"},
+    {"zone": "countertop_sides", "min": 300, "recommended": 380, "note": "столешница 30 см с одной стороны и 38 см с другой", "source": "NKBA Kitchen G17 (по пересказу)", "confidence": "secondary"},
+    {"zone": "above", "min": 610, "recommended": 760, "note": "до вытяжки или шкафа: 61 см до негорючей поверхности, 76 см до горючей; дополнительно по паспорту вытяжки", "source": "NKBA Kitchen G18 (по пересказу)", "confidence": "secondary"}
+   ]
+  },
+  "sink_kitchen": {
+   "service": [{"zone": "countertop_sides", "min": 460, "recommended": 610, "note": "столешница 61 см с одной стороны и 46 см с другой", "source": "NKBA Kitchen G11 (по пересказу)", "confidence": "secondary"}]
+  },
+  "dishwasher": {
+   "service": [
+    {"zone": "near_sink", "max": 910, "rule": "KIT-11"},
+    {"zone": "standing", "min": 530, "note": "место, чтобы стоять у открытой машины", "source": "NKBA Kitchen G13 (по пересказу)", "confidence": "secondary"}
+   ]
+  },
+  "fridge": {
+   "service": [{"zone": "countertop_side", "min": 380, "note": "столешница со стороны ручки или не дальше 122 см напротив", "source": "NKBA Kitchen G16 (по пересказу)", "confidence": "secondary"}]
+  },
+  "oven": {
+   "service": [{"zone": "countertop_side", "min": 380, "note": "столешница рядом или не дальше 122 см напротив", "source": "NKBA Kitchen G21–G23 (по пересказу)", "confidence": "secondary"}]
+  },
+  "washer": {
+   "service": [{"zone": "front", "min": 760, "width": 1220, "rule": "LAU-04"}],
+   "placement": {"roles": ["bath", "bath_combined", "laundry", "kitchen", "kitchen_living"], "rule": "LAU-01", "note": "над жилыми комнатами соседей ставить нельзя (LAW-14)"}
+  },
+  "dryer": {
+   "service": [{"zone": "front", "min": 760, "width": 1220, "rule": "LAU-04"}]
+  },
+  "toilet": {
+   "service": [
+    {"zone": "front", "min": 530, "recommended": 760, "rule": "BTH-01"},
+    {"zone": "axis_side", "min": 380, "recommended": 460, "rule": "BTH-03"}
+   ],
+   "inside": {"paper_holder_ahead": [200, 300], "paper_holder_height": 660, "source": "NKBA Bathroom G23 (по пересказу)", "confidence": "secondary"}
+  },
+  "bidet": {
+   "service": [
+    {"zone": "front", "min": 530, "recommended": 760, "rule": "BTH-01"},
+    {"zone": "axis_side", "min": 380, "recommended": 460, "rule": "BTH-03"}
+   ]
+  },
+  "sink_bath": {
+   "service": [
+    {"zone": "front", "min": 530, "recommended": 760, "rule": "BTH-01"},
+    {"zone": "axis_side", "min": 380, "recommended": 510, "rule": "BTH-05"},
+    {"zone": "between_two_axes", "min": 760, "recommended": 910, "note": "между осями двух раковин", "source": "NKBA Bathroom G6 (по пересказу)", "confidence": "secondary"}
+   ],
+   "inside": {"height": [810, 1090], "rule": "HGT-02"}
+  },
+  "bathtub": {
+   "service": [{"zone": "front", "min": 530, "recommended": 760, "rule": "BTH-01"}]
+  },
+  "shower": {
+   "sizes": [
+    {"name": "минимум", "w": 760, "d": 760, "source": "NKBA Bathroom G9 (по пересказу)", "confidence": "secondary"},
+    {"name": "рекомендуемый", "w": 910, "d": 910, "source": "NKBA Bathroom G9 (по пересказу)", "confidence": "secondary"}
+   ],
+   "service": [{"zone": "front", "min": 610, "recommended": 760, "rule": "BTH-02"}],
+   "inside": {"controls_height": [970, 1220], "seat_height": [430, 480], "seat_depth": 380, "grab_bar_height": [840, 910], "source": "NKBA Bathroom G10, G12, G14 (по пересказу)", "confidence": "secondary"}
+  },
+  "shoe_rack": {
+   "sizes": [{"name": "глубина для обуви, не меньше", "d": 320, "source": "ГОСТ 13025.1-85 п. 8, табл. 5", "confidence": "primary"}],
+   "inside": {"shelf_height_shoes_min": 150, "shelf_height_boots_min": 400, "width_per_pair_min": 250, "source": "ГОСТ 13025.1-85 п. 8, табл. 5", "confidence": "primary"}
+  },
+  "coat_rack": {
+   "inside": {"hook_top_max": 1900, "hat_shelf_depth_min": 240, "rule": "HAL-07", "source": "ГОСТ 13025.1-85 пп. 2.2, 2.3", "confidence": "primary"}
+  }
+ },
+ "bulky": [
+  {"name": "детская коляска у входа", "w": 600, "d": 1000, "source": "экспертная практика", "confidence": "memory"},
+  {"name": "велосипед", "w": 1800, "d": 600, "source": "экспертная практика", "confidence": "memory"},
+  {"name": "лыжи, высота", "h": 2100, "source": "экспертная практика", "confidence": "memory"},
+  {"name": "пианино, без места для стула", "w": 1500, "d": 600, "source": "экспертная практика", "confidence": "memory"},
+  {"name": "свободный пол для тренировок", "w": 2000, "d": 1000, "source": "экспертная практика", "confidence": "memory"}
+ ],
+ "heights": [
+  {"what": "столешница кухни", "min": 850, "max": 900, "rule": "KIT-05", "source": "ГОСТ 13025.1-85 табл. 6", "confidence": "primary"},
+  {"what": "раковина в санузле, верх", "min": 810, "max": 1090, "rule": "HGT-02", "source": "NKBA Bathroom G7 (по пересказу)", "confidence": "secondary"},
+  {"what": "выключатель, со стороны дверной ручки", "max": 1000, "usual": [800, 900], "rule": "HGT-03", "source": "ПУЭ п. 7.1.51; практика 80–90 см (по пересказу)", "confidence": "primary"},
+  {"what": "розетка в жилой комнате", "max": 300, "rule": "HGT-06", "source": "российская практика (по пересказу)", "confidence": "secondary"},
+  {"what": "штанга, верхняя полка, верхний крючок", "max": 1900, "rule": "HAL-07", "source": "ГОСТ 13025.1-85 пп. 2.3, 7", "confidence": "primary"},
+  {"what": "верхний ящик", "max": 1250, "source": "ГОСТ 13025.1-85 п. 7", "confidence": "primary"},
+  {"what": "часто используемые вещи", "min": 380, "max": 1220, "source": "NKBA Kitchen G27 (по пересказу)", "confidence": "secondary"},
+  {"what": "низ микроволновой печи", "max": 1370, "source": "NKBA Kitchen G21 (по пересказу)", "confidence": "secondary"},
+  {"what": "поручни в санузле", "min": 840, "max": 910, "source": "NKBA Bathroom G14 (по пересказу)", "confidence": "secondary"},
+  {"what": "управление душем", "min": 970, "max": 1220, "source": "NKBA Bathroom G10 (по пересказу)", "confidence": "secondary"},
+  {"what": "розетки и выключатели от газопровода, не ближе", "min": 500, "rule": "KIT-20", "source": "ПУЭ п. 7.1.50", "confidence": "primary"},
+  {"what": "розетки и выключатели от двери душевой кабины, не ближе", "min": 600, "rule": "BTH-14", "source": "ПУЭ п. 7.1.48", "confidence": "primary"},
+  {"what": "низ антресоли над коридором", "min": 2100, "source": "СП 31-107-2004 п. 6.1.17", "confidence": "primary"}
+ ],
+ "doors": {
+  "clear_width": {"min": 750, "recommended": [810, 850], "accessible": 900, "rule": "DOR-01", "source": "Approved Document M табл. 2.1; NKBA Kitchen G1 (по пересказу); ПП РФ № 649 п. 34", "confidence": "primary"},
+  "furniture_gap": {"min": 100, "near_switch": 250, "rule": "DOR-05", "source": "СП 31-107-2004 п. 6.1.12", "confidence": "primary"}
+ }
+}

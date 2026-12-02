@@ -1,0 +1,1053 @@
+{
+ "meta": {
+  "schema": "remont/0.1",
+  "units": "mm",
+  "name": "Выдуманная двухкомнатная квартира",
+  "country_pack": "ru",
+  "region": "ru-MOW",
+  "lang": "ru",
+  "currency": "RUB",
+  "revision": 1,
+  "variant": "as_is",
+  "north_deg": 0,
+  "ceiling_height": 2700,
+  "building": {
+   "structure": "panel_cross",
+   "series": "выдуманная",
+   "floor": 5,
+   "floors_total": 12,
+   "gas": false,
+   "stove": "electric",
+   "below": "same",
+   "slabs": "concrete"
+  }
+ },
+ "walls": [
+  {
+   "id": "W1",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    9000,
+    0
+   ],
+   "t": 300,
+   "layer": "bearing",
+   "kind": "facade",
+   "status": "existing",
+   "material": "concrete",
+   "basis": "document"
+  },
+  {
+   "id": "W2",
+   "a": [
+    9000,
+    0
+   ],
+   "b": [
+    9000,
+    6000
+   ],
+   "t": 200,
+   "layer": "bearing",
+   "kind": "interapartment",
+   "status": "existing",
+   "material": "concrete",
+   "basis": "document"
+  },
+  {
+   "id": "W3",
+   "a": [
+    9000,
+    6000
+   ],
+   "b": [
+    0,
+    6000
+   ],
+   "t": 200,
+   "layer": "bearing",
+   "kind": "inner",
+   "status": "existing",
+   "material": "concrete",
+   "basis": "document"
+  },
+  {
+   "id": "W4",
+   "a": [
+    0,
+    6000
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "t": 300,
+   "layer": "bearing",
+   "kind": "facade",
+   "status": "existing",
+   "material": "concrete",
+   "basis": "document"
+  },
+  {
+   "id": "W5",
+   "a": [
+    0,
+    3500
+   ],
+   "b": [
+    9000,
+    3500
+   ],
+   "t": 100,
+   "layer": "partition",
+   "kind": "inner",
+   "status": "existing",
+   "material": "gypsum_block",
+   "basis": "measured"
+  },
+  {
+   "id": "W6",
+   "a": [
+    5000,
+    0
+   ],
+   "b": [
+    5000,
+    3500
+   ],
+   "t": 200,
+   "layer": "bearing",
+   "kind": "inner",
+   "status": "existing",
+   "material": "concrete",
+   "basis": "document"
+  },
+  {
+   "id": "W7",
+   "a": [
+    3000,
+    3500
+   ],
+   "b": [
+    3000,
+    6000
+   ],
+   "t": 100,
+   "layer": "partition",
+   "kind": "inner",
+   "status": "existing",
+   "material": "gypsum_block",
+   "basis": "measured"
+  },
+  {
+   "id": "W8",
+   "a": [
+    6200,
+    3500
+   ],
+   "b": [
+    6200,
+    6000
+   ],
+   "t": 100,
+   "layer": "partition",
+   "kind": "inner",
+   "status": "existing",
+   "material": "gypsum_block",
+   "basis": "measured"
+  }
+ ],
+ "openings": [
+  {
+   "id": "N1",
+   "wall": "W1",
+   "type": "window",
+   "offset": 1500,
+   "width": 1800,
+   "sill": 800,
+   "head": 2200,
+   "status": "existing"
+  },
+  {
+   "id": "N2",
+   "wall": "W1",
+   "type": "window",
+   "offset": 6100,
+   "width": 1500,
+   "sill": 800,
+   "head": 2200,
+   "status": "existing"
+  },
+  {
+   "id": "N3",
+   "wall": "W4",
+   "type": "window",
+   "offset": 700,
+   "width": 1300,
+   "sill": 900,
+   "head": 2200,
+   "status": "existing"
+  },
+  {
+   "id": "D1",
+   "wall": "W3",
+   "type": "door",
+   "offset": 4100,
+   "width": 900,
+   "sill": 0,
+   "head": 2100,
+   "hinge": "start",
+   "opens_to": "out",
+   "entrance": true,
+   "status": "existing"
+  },
+  {
+   "id": "D2",
+   "wall": "W5",
+   "type": "door",
+   "offset": 3400,
+   "width": 800,
+   "sill": 0,
+   "head": 2100,
+   "hinge": "start",
+   "opens_to": "R1",
+   "status": "existing"
+  },
+  {
+   "id": "D3",
+   "wall": "W5",
+   "type": "door",
+   "offset": 5300,
+   "width": 800,
+   "sill": 0,
+   "head": 2100,
+   "hinge": "end",
+   "opens_to": "R2",
+   "status": "existing"
+  },
+  {
+   "id": "D4",
+   "wall": "W7",
+   "type": "door",
+   "offset": 300,
+   "width": 800,
+   "sill": 0,
+   "head": 2100,
+   "hinge": "start",
+   "opens_to": "R4",
+   "status": "existing"
+  },
+  {
+   "id": "D5",
+   "wall": "W8",
+   "type": "door",
+   "offset": 300,
+   "width": 700,
+   "sill": 0,
+   "head": 2100,
+   "hinge": "start",
+   "opens_to": "R3",
+   "status": "existing"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "R1",
+   "name": "Гостиная",
+   "role": "living",
+   "polygon": [
+    [
+     150,
+     150
+    ],
+    [
+     4900,
+     150
+    ],
+    [
+     4900,
+     3450
+    ],
+    [
+     150,
+     3450
+    ]
+   ],
+   "finish": {
+    "floor": "M1",
+    "walls": "M3",
+    "ceiling": "M5"
+   },
+   "doc_area_m2": 15.7
+  },
+  {
+   "id": "R2",
+   "name": "Спальня",
+   "role": "bedroom",
+   "polygon": [
+    [
+     5100,
+     150
+    ],
+    [
+     8900,
+     150
+    ],
+    [
+     8900,
+     3450
+    ],
+    [
+     5100,
+     3450
+    ]
+   ],
+   "finish": {
+    "floor": "M1",
+    "walls": "M3",
+    "ceiling": "M5"
+   },
+   "doc_area_m2": 12.5
+  },
+  {
+   "id": "R3",
+   "name": "Прихожая",
+   "role": "hall",
+   "polygon": [
+    [
+     3050,
+     3550
+    ],
+    [
+     6150,
+     3550
+    ],
+    [
+     6150,
+     5900
+    ],
+    [
+     3050,
+     5900
+    ]
+   ],
+   "finish": {
+    "floor": "M2",
+    "walls": "M3",
+    "ceiling": "M5"
+   },
+   "doc_area_m2": 7.3
+  },
+  {
+   "id": "R4",
+   "name": "Кухня",
+   "role": "kitchen",
+   "polygon": [
+    [
+     150,
+     3550
+    ],
+    [
+     2950,
+     3550
+    ],
+    [
+     2950,
+     5900
+    ],
+    [
+     150,
+     5900
+    ]
+   ],
+   "finish": {
+    "floor": "M2",
+    "walls": "M3",
+    "ceiling": "M5"
+   },
+   "doc_area_m2": 6.6,
+   "wet_original": true
+  },
+  {
+   "id": "R5",
+   "name": "Санузел",
+   "role": "bath_combined",
+   "polygon": [
+    [
+     6250,
+     3550
+    ],
+    [
+     8900,
+     3550
+    ],
+    [
+     8900,
+     5900
+    ],
+    [
+     6250,
+     5900
+    ]
+   ],
+   "finish": {
+    "floor": "M2",
+    "walls": "M4",
+    "ceiling": "M5"
+   },
+   "doc_area_m2": 6.2,
+   "wet_original": true
+  }
+ ],
+ "fixed": [
+  {
+   "id": "X1",
+   "kind": "riser_drain",
+   "at": [
+    8750,
+    5750
+   ],
+   "room": "R5",
+   "basis": "measured"
+  },
+  {
+   "id": "X2",
+   "kind": "riser_water",
+   "at": [
+    8750,
+    5550
+   ],
+   "room": "R5",
+   "basis": "measured"
+  },
+  {
+   "id": "X3",
+   "kind": "vent",
+   "at": [
+    6400,
+    5750
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "room": "R5",
+   "basis": "measured"
+  },
+  {
+   "id": "X4",
+   "kind": "riser_drain",
+   "at": [
+    2800,
+    5750
+   ],
+   "room": "R4",
+   "basis": "measured"
+  },
+  {
+   "id": "X5",
+   "kind": "vent",
+   "at": [
+    2750,
+    3700
+   ],
+   "size": [
+    300,
+    300
+   ],
+   "room": "R4",
+   "basis": "measured"
+  },
+  {
+   "id": "X6",
+   "kind": "radiator",
+   "at": [
+    2400,
+    250
+   ],
+   "size": [
+    1200,
+    100
+   ],
+   "room": "R1",
+   "basis": "measured"
+  },
+  {
+   "id": "X7",
+   "kind": "radiator",
+   "at": [
+    6850,
+    250
+   ],
+   "size": [
+    1000,
+    100
+   ],
+   "room": "R2",
+   "basis": "measured"
+  },
+  {
+   "id": "X8",
+   "kind": "panel",
+   "at": [
+    3100,
+    5700
+   ],
+   "room": "R3",
+   "basis": "measured"
+  }
+ ],
+ "items": [
+  {
+   "id": "F1",
+   "name": "Диван",
+   "kind": "sofa",
+   "room": "R1",
+   "rect": [
+    150,
+    1200,
+    950,
+    2200
+   ],
+   "front": "E",
+   "z": [
+    0,
+    850
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F2",
+   "name": "Тумба под телевизор",
+   "kind": "tv_stand",
+   "room": "R1",
+   "rect": [
+    4450,
+    1400,
+    450,
+    1800
+   ],
+   "front": "W",
+   "z": [
+    0,
+    500
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F3",
+   "name": "Обеденный стол",
+   "kind": "dining_table",
+   "room": "R1",
+   "rect": [
+    2000,
+    2350,
+    1400,
+    800
+   ],
+   "front": "N",
+   "z": [
+    0,
+    750
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F4",
+   "name": "Кровать",
+   "kind": "bed",
+   "room": "R2",
+   "rect": [
+    6100,
+    150,
+    1600,
+    2100
+   ],
+   "front": "S",
+   "z": [
+    0,
+    500
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F5",
+   "name": "Шкаф",
+   "kind": "wardrobe",
+   "room": "R2",
+   "rect": [
+    5100,
+    2850,
+    2000,
+    600
+   ],
+   "front": "N",
+   "z": [
+    0,
+    2400
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F6",
+   "name": "Тумбочка",
+   "kind": "nightstand",
+   "room": "R2",
+   "rect": [
+    7700,
+    150,
+    450,
+    400
+   ],
+   "front": "S",
+   "z": [
+    0,
+    500
+   ],
+   "status": "new"
+  },
+  {
+   "id": "F7",
+   "name": "Кухонный гарнитур",
+   "kind": "kitchen_base",
+   "room": "R4",
+   "rect": [
+    450,
+    5300,
+    2200,
+    600
+   ],
+   "front": "N",
+   "z": [
+    0,
+    900
+   ],
+   "status": "new",
+   "needs": [
+    "water",
+    "drain",
+    "socket"
+   ]
+  },
+  {
+   "id": "F8",
+   "name": "Холодильник",
+   "kind": "fridge",
+   "room": "R4",
+   "rect": [
+    2350,
+    3900,
+    600,
+    650
+   ],
+   "front": "W",
+   "z": [
+    0,
+    2000
+   ],
+   "status": "new",
+   "needs": [
+    "socket"
+   ]
+  },
+  {
+   "id": "F9",
+   "name": "Унитаз",
+   "kind": "toilet",
+   "room": "R5",
+   "rect": [
+    8250,
+    5200,
+    380,
+    650
+   ],
+   "front": "N",
+   "z": [
+    0,
+    800
+   ],
+   "status": "new",
+   "needs": [
+    "water",
+    "drain"
+   ]
+  },
+  {
+   "id": "F10",
+   "name": "Ванна",
+   "kind": "bathtub",
+   "room": "R5",
+   "rect": [
+    7200,
+    3550,
+    1700,
+    700
+   ],
+   "front": "S",
+   "z": [
+    0,
+    600
+   ],
+   "status": "new",
+   "needs": [
+    "water",
+    "drain"
+   ]
+  },
+  {
+   "id": "F11",
+   "name": "Раковина с тумбой",
+   "kind": "sink_bath",
+   "room": "R5",
+   "rect": [
+    6250,
+    3900,
+    500,
+    600
+   ],
+   "front": "E",
+   "z": [
+    0,
+    850
+   ],
+   "status": "new",
+   "needs": [
+    "water",
+    "drain"
+   ]
+  },
+  {
+   "id": "F12",
+   "name": "Стиральная машина",
+   "kind": "washer",
+   "room": "R5",
+   "rect": [
+    6250,
+    4600,
+    600,
+    600
+   ],
+   "front": "E",
+   "z": [
+    0,
+    850
+   ],
+   "status": "new",
+   "needs": [
+    "water",
+    "drain",
+    "socket"
+   ]
+  },
+  {
+   "id": "F13",
+   "name": "Шкаф в прихожей",
+   "kind": "wardrobe",
+   "room": "R3",
+   "rect": [
+    5550,
+    4500,
+    600,
+    1400
+   ],
+   "front": "W",
+   "z": [
+    0,
+    2400
+   ],
+   "status": "new"
+  }
+ ],
+ "points": [
+  {
+   "id": "E1",
+   "kind": "light_ceiling",
+   "room": "R1",
+   "at": [
+    2500,
+    1800
+   ],
+   "z": 2700,
+   "state": "new",
+   "circuit": "C1"
+  },
+  {
+   "id": "E2",
+   "kind": "switch",
+   "room": "R1",
+   "at": [
+    3300,
+    3440
+   ],
+   "z": 900,
+   "state": "new",
+   "wall": "W5",
+   "circuit": "C1",
+   "controls": [
+    "E1"
+   ]
+  },
+  {
+   "id": "E3",
+   "kind": "socket",
+   "room": "R1",
+   "at": [
+    4890,
+    2300
+   ],
+   "z": 300,
+   "state": "new",
+   "wall": "W6",
+   "circuit": "C2",
+   "count": 3,
+   "item": "F2"
+  },
+  {
+   "id": "E4",
+   "kind": "socket",
+   "room": "R1",
+   "at": [
+    160,
+    1000
+   ],
+   "z": 300,
+   "state": "new",
+   "wall": "W4",
+   "circuit": "C2"
+  },
+  {
+   "id": "E5",
+   "kind": "light_ceiling",
+   "room": "R2",
+   "at": [
+    7000,
+    1800
+   ],
+   "z": 2700,
+   "state": "new",
+   "circuit": "C1"
+  },
+  {
+   "id": "E6",
+   "kind": "switch",
+   "room": "R2",
+   "at": [
+    6250,
+    3440
+   ],
+   "z": 900,
+   "state": "new",
+   "wall": "W5",
+   "circuit": "C1",
+   "controls": [
+    "E5"
+   ]
+  },
+  {
+   "id": "E7",
+   "kind": "socket",
+   "room": "R2",
+   "at": [
+    7800,
+    160
+   ],
+   "z": 600,
+   "state": "new",
+   "wall": "W1",
+   "circuit": "C2",
+   "item": "F6"
+  },
+  {
+   "id": "E8",
+   "kind": "light_ceiling",
+   "room": "R4",
+   "at": [
+    1500,
+    4700
+   ],
+   "z": 2700,
+   "state": "new",
+   "circuit": "C1"
+  },
+  {
+   "id": "E9",
+   "kind": "socket_power",
+   "room": "R4",
+   "at": [
+    1500,
+    5890
+   ],
+   "z": 1100,
+   "state": "new",
+   "wall": "W3",
+   "circuit": "C3",
+   "count": 2,
+   "item": "F7"
+  },
+  {
+   "id": "E10",
+   "kind": "water_cold",
+   "room": "R4",
+   "at": [
+    2600,
+    5890
+   ],
+   "z": 500,
+   "state": "new",
+   "wall": "W3",
+   "item": "F7"
+  },
+  {
+   "id": "E11",
+   "kind": "drain",
+   "room": "R4",
+   "at": [
+    2500,
+    5890
+   ],
+   "z": 400,
+   "state": "new",
+   "wall": "W3",
+   "item": "F7"
+  },
+  {
+   "id": "E12",
+   "kind": "light_ceiling",
+   "room": "R5",
+   "at": [
+    7500,
+    4800
+   ],
+   "z": 2700,
+   "state": "new",
+   "circuit": "C4"
+  },
+  {
+   "id": "E13",
+   "kind": "socket",
+   "room": "R5",
+   "at": [
+    6260,
+    4500
+   ],
+   "z": 1000,
+   "state": "new",
+   "wall": "W8",
+   "circuit": "C4",
+   "item": "F12"
+  },
+  {
+   "id": "E14",
+   "kind": "water_cold",
+   "room": "R5",
+   "at": [
+    8440,
+    5890
+   ],
+   "z": 200,
+   "state": "new",
+   "wall": "W3",
+   "item": "F9"
+  },
+  {
+   "id": "E15",
+   "kind": "drain",
+   "room": "R5",
+   "at": [
+    8440,
+    5890
+   ],
+   "z": 0,
+   "state": "new",
+   "wall": "W3",
+   "item": "F9"
+  },
+  {
+   "id": "E16",
+   "kind": "light_ceiling",
+   "room": "R3",
+   "at": [
+    4600,
+    4700
+   ],
+   "z": 2700,
+   "state": "new",
+   "circuit": "C1"
+  },
+  {
+   "id": "E17",
+   "kind": "switch",
+   "room": "R3",
+   "at": [
+    5200,
+    5890
+   ],
+   "z": 900,
+   "state": "new",
+   "wall": "W3",
+   "circuit": "C1",
+   "controls": [
+    "E16"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "id": "M1",
+   "kind": "floor",
+   "code": "П1",
+   "name": "Ламинат",
+   "unit": "m2",
+   "waste": 0.07
+  },
+  {
+   "id": "M2",
+   "kind": "floor",
+   "code": "П2",
+   "name": "Керамогранит 600×600",
+   "unit": "m2",
+   "waste": 0.1,
+   "tile": {
+    "w": 600,
+    "h": 600,
+    "joint": 2
+   }
+  },
+  {
+   "id": "M3",
+   "kind": "wall",
+   "code": "С1",
+   "name": "Покраска",
+   "unit": "m2",
+   "waste": 0.1
+  },
+  {
+   "id": "M4",
+   "kind": "wall",
+   "code": "С2",
+   "name": "Плитка 300×600",
+   "unit": "m2",
+   "waste": 0.1,
+   "tile": {
+    "w": 300,
+    "h": 600,
+    "joint": 2
+   }
+  },
+  {
+   "id": "M5",
+   "kind": "ceiling",
+   "code": "ПТ1",
+   "name": "Натяжной потолок",
+   "unit": "m2",
+   "waste": 0.0
+  }
+ ],
+ "requirements": [],
+ "decisions": [],
+ "waivers": {},
+ "artifacts": []
+}

@@ -1,0 +1,144 @@
+{
+ "blocks": [
+  {
+   "title": "Home",
+   "slots": [
+    "t_people",
+    "t_rooms"
+   ]
+  },
+  {
+   "title": "Daily life",
+   "slots": [
+    "t_cook",
+    "t_keep"
+   ]
+  },
+  {
+   "title": "Budget",
+   "slots": [
+    "t_money"
+   ]
+  }
+ ],
+ "custom_label": "Your own answer",
+ "ref_invite": "Have any room or furniture references? Share images or links, any known prices and what you like. You can add these later.",
+ "schema": "remont-brief-pack/0.1",
+ "title": "Test brief",
+ "limits": {
+  "pause_after_min": 7,
+  "pause_after_answers": 4,
+  "session_gap_min": 20
+ },
+ "closing": {
+  "id": "t_last",
+  "title": "Anything else",
+  "ask": "Anything else about your life at home that I did not ask?",
+  "confirm": "What did I get wrong?"
+ },
+ "notes": [{"id": "reference_offer", "title": "Reference invitation response"},
+  {"id": "t_taste", "title": "Taste (parked)", "hint": "Only if the person brings it up."}
+ ],
+ "slots": [
+  {
+   "id": "t_people", "n": 1, "role": "household", "title": "Who lives here",
+   "ask": "Who will live here all the time? Give everyone's age. Any pets?",
+   "answer": {"type": "people", "fields": [
+    {"id": "members", "label": "people", "type": "list", "item": {"fields": [
+     {"id": "name", "label": "name", "type": "text"}, {"id": "age", "label": "age", "type": "number"}]}},
+    {"id": "pets", "label": "pets", "type": "list", "item": {"fields": [
+     {"id": "kind", "label": "kind", "type": "text"}]}}]},
+   "changes": "Bedrooms and desks.",
+   "from_model": []
+  },
+  {
+   "id": "t_rooms", "n": 2, "title": "Rooms on the plan",
+   "ask": "How many living rooms does the flat have?",
+   "answer": {"type": "number"},
+   "changes": "Nothing: read from the plan.",
+   "from_model": [{"fact": "living_rooms", "use": "answer"}]
+  },
+  {
+   "id": "t_cook", "n": 3, "per_person": true, "title": "Cooking",
+   "ask": "How often do you cook at home: daily, weekly or never?",
+   "answer": {"type": "choice", "options": [
+    {"id": "d", "label": "daily"}, {"id": "w", "label": "weekly"}, {"id": "n", "label": "never"}]},
+   "default": {"value": "w", "say": "Assuming weekly."},
+   "changes": "Kitchen size.",
+   "from_model": [{"fact": "kitchen_area_m2", "use": "hint"}]
+  },
+  {
+   "id": "t_keep", "n": 4, "role": "things", "title": "Things that stay",
+   "ask": "Which furniture moves in with you?",
+   "answer": {"type": "list"},
+   "changes": "Fixed items.",
+   "from_model": [{"fact": "keep_items", "use": "hint"}]
+  },
+  {
+   "id": "t_money", "n": 5, "role": "budget", "title": "Money",
+   "ask": "What is your budget, from and to?",
+   "answer": {"type": "record", "fields": [
+    {"id": "min", "label": "from", "type": "number"}, {"id": "max", "label": "to", "type": "number"}]},
+   "changes": "Level of finishes.",
+   "from_model": []
+  }
+ ],
+ "branches": [
+  {
+   "id": "t_kids", "title": "Children",
+   "when": {"slot": "t_people", "path": "members[].age", "op": "lt", "value": 16},
+   "changes": "Number of rooms.",
+   "questions": [
+    {"id": "t_kids.room", "title": "Kids room", "ask": "Do the children share a room?", "answer": {"type": "bool"}},
+    {"id": "t_kids.toys", "title": "Toys", "ask": "Where do the toys live?", "answer": {"type": "text"}}
+   ]
+  },
+  {
+   "id": "t_loggia", "title": "Balcony",
+   "when": {"fact": "balcony", "op": "eq", "value": true},
+   "questions": [
+    {"id": "t_loggia.use", "title": "Balcony use", "ask": "What is the balcony for?", "answer": {"type": "text"}}
+   ]
+  },
+  {
+   "id": "t_light", "title": "Daylight",
+   "when": {"all": [{"fact": "windows", "op": "ge", "value": 2}, {"slot": "t_cook", "op": "eq", "value": "d"}]},
+   "questions": [
+    {"id": "t_light.desk", "title": "Desk by the window", "ask": "Do you want a desk by a window?", "answer": {"type": "bool"}}
+   ]
+  }
+ ],
+ "deferred": {
+  "furnish": [
+   {"id": "t_f.bed", "topic": "bedroom", "ask": "How wide is the bed?"},
+   {"id": "t_f.kids_bed", "topic": "kids", "ask": "Bunk bed or two beds?", "when": {"slot": "t_people", "path": "members[].age", "op": "lt", "value": 16}}
+  ],
+  "render": [
+   {"id": "t_r.like", "topic": "style", "ask": "Send pictures you like."}
+  ]
+ },
+ "forgotten_items": [
+  {"id": "t_suitcase", "label": "suitcases"},
+  {"id": "t_ladder", "label": "ladder"}
+ ],
+ "lifestyle_defaults": [
+  {"id": "t_shoes", "text": "Shoes stay on indoors.", "applies_to": ["t_people"]}
+ ],
+ "facts": {
+  "area_m2": {"label": "area", "unit": "sq m"},
+  "living_rooms": {"label": "living rooms"}
+ },
+ "texts": {
+  "yes": "yes",
+  "no": "no",
+  "title": "Brief",
+  "h_short": "In short",
+  "h_requirements": "Requirements",
+  "h_conflicts": "Where you disagree",
+  "h_assumptions": "What I assumed",
+  "h_open": "Open questions",
+  "priority_must": "must",
+  "priority_want": "want",
+  "priority_never": "never"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "about": "Synthetic detailing reference for core tests. Heights differ from the ru pack on purpose.",
+ "sources": {
+  "TEST": "Test Code of Practice"
+ },
+ "steps": [
+  {
+   "id": "finish",
+   "title": "Finishes",
+   "brief_topics": [],
+   "ops": [
+    "add_material",
+    "set_material"
+   ],
+   "fallback_questions": [
+    "Which finishes do you prefer?"
+   ]
+  },
+  {
+   "id": "light",
+   "title": "Lighting",
+   "brief_topics": [],
+   "ops": [
+    "add_point"
+   ],
+   "fallback_questions": [
+    "Describe your evening light."
+   ]
+  },
+  {
+   "id": "sockets",
+   "title": "Sockets",
+   "brief_topics": [],
+   "ops": [
+    "add_point"
+   ],
+   "fallback_questions": [
+    "What is missing in the socket list?"
+   ]
+  },
+  {
+   "id": "plumbing",
+   "title": "Plumbing outlets",
+   "brief_topics": [],
+   "ops": [
+    "add_point"
+   ],
+   "fallback_questions": [
+    "Wall-hung or floor toilet?"
+   ]
+  },
+  {
+   "id": "doors",
+   "title": "Doors",
+   "brief_topics": [],
+   "ops": [
+    "move_opening",
+    "set"
+   ],
+   "fallback_questions": [
+    "Which doors are replaced?"
+   ]
+  }
+ ],
+ "heights": [
+  {
+   "id": "T-SW",
+   "point": "switch",
+   "roles": "*",
+   "z": 1200,
+   "range": [
+    1100,
+    1300
+   ],
+   "max": 1400,
+   "rule": "Switch at 1200.",
+   "source": "TEST 1.1"
+  },
+  {
+   "id": "T-SO",
+   "point": "socket",
+   "roles": "*",
+   "z": 450,
+   "max": 1200,
+   "rule": "Socket at 450.",
+   "source": "TEST 1.2"
+  },
+  {
+   "id": "T-WA",
+   "point": [
+    "water_cold",
+    "water_hot",
+    "drain"
+   ],
+   "roles": "*",
+   "z": null,
+   "rule": "From the product sheet.",
+   "source": null
+  }
+ ],
+ "sockets": {
+  "principle": "From furniture.",
+  "by_room": {
+   "count": null,
+   "note": "No norm."
+  },
+  "by_item": [
+   {
+    "kinds": [
+     "fridge",
+     "washer"
+    ],
+    "point": "socket_power",
+    "count": 1,
+    "z": null,
+    "rule": "One per appliance.",
+    "source": "TEST 2.1"
+   }
+  ],
+  "rules": []
+ },
+ "panel": {
+  "principle": "Circuit in the point.",
+  "rules": [
+   {
+    "id": "T-RCD",
+    "rule": "Wet rooms on a 10 mA RCD.",
+    "source": "TEST 3.1"
+   }
+  ],
+  "gaps": []
+ },
+ "light": {
+  "rules": [
+   {
+    "id": "T-L1",
+    "rule": "Switch on the latch side.",
+    "source": "TEST 4.1"
+   }
+  ],
+  "gaps": [
+   "No spacing rule."
+  ]
+ },
+ "plumbing": {
+  "principle": "From needs.",
+  "by_item": [
+   {
+    "kinds": [
+     "toilet"
+    ],
+    "points": [
+     "water_cold",
+     "drain"
+    ]
+   }
+  ],
+  "rules": []
+ },
+ "doors": {
+  "rules": [
+   {
+    "id": "T-D1",
+    "rule": "Clear width 700.",
+    "values_mm": {
+     "min": 700
+    },
+    "source": "TEST 5.1"
+   }
+  ],
+  "replace": "Set leaf: new."
+ },
+ "finish": {
+  "rules": []
+ }
+}

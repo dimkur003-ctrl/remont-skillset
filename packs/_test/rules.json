@@ -1,0 +1,130 @@
+{
+ "about": "Synthetic rules for core tests. Numbers are deliberately different from the ru pack.",
+ "units": {
+  "length": "mm",
+  "area": "m2"
+ },
+ "messages": {
+  "unverified": "norm not verified",
+  "existing": "pre-existing",
+  "wall": "wall",
+  "flat": "flat"
+ },
+ "rules": [
+  {
+   "id": "T-INSIDE",
+   "type": "inside",
+   "title": "Item stays inside its room",
+   "severity": "safety",
+   "source": "test pack",
+   "confidence": "primary",
+   "text": "{name} ({id}) sticks out of room {room}"
+  },
+  {
+   "id": "T-FRONT",
+   "type": "front_clear",
+   "title": "Clear zone in front of kitchen units",
+   "severity": "safety",
+   "applies": {
+    "kinds": [
+     "kitchen_base"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 1500,
+     "recommended": 1800
+    }
+   },
+   "source": "test pack, clause 1",
+   "confidence": "primary",
+   "text": "{name} ({id}) has {value} clear in front, {limit} required"
+  },
+  {
+   "id": "T-PASS",
+   "type": "passage",
+   "title": "Path from the entrance to every room",
+   "severity": "comfort",
+   "params": {
+    "width": {
+     "min": 600,
+     "recommended": 2500
+    },
+    "step": 100,
+    "targets": {
+     "rooms": true
+    }
+   },
+   "source": "test pack, clause 2",
+   "confidence": "primary",
+   "text": "Path to {room} is {value} wide, {limit} wanted"
+  },
+  {
+   "id": "T-ROOM",
+   "type": "room_min",
+   "title": "Living room area",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "living"
+    ]
+   },
+   "params": {
+    "area": {
+     "min": 20,
+     "recommended": 30
+    }
+   },
+   "source": "test pack, clause 3",
+   "confidence": "primary",
+   "text": "{room} is {value}, at least {limit} required"
+  },
+  {
+   "id": "T-CAP",
+   "type": "capacity",
+   "title": "Wardrobe front per person",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe"
+    ]
+   },
+   "params": {
+    "measure": "front_length",
+    "per": "person",
+    "need": {
+     "min": 2500
+    }
+   },
+   "source": "test pack, clause 4",
+   "confidence": "primary",
+   "text": "Wardrobe front is {value}, {limit} needed"
+  },
+  {
+   "id": "T-NEAR",
+   "type": "near",
+   "title": "Toilet close to the drain riser",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "toilet"
+    ]
+   },
+   "params": {
+    "to": {
+     "fixed": [
+      "riser_drain"
+     ]
+    },
+    "distance": {
+     "min": 100,
+     "recommended": 50
+    },
+    "scope": "flat"
+   },
+   "source": "another skill set, unverified",
+   "confidence": "secondary",
+   "text": "{name} ({id}) is {value} from the riser, {limit} at most"
+  }
+ ]
+}

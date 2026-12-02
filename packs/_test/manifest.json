@@ -1,0 +1,13 @@
+{
+ "code": "_test",
+ "title": "Синтетический пакет для проверки ядра",
+ "lang": "en",
+ "display_units": "in",
+ "area_units": "ft2",
+ "currency": "TST",
+ "currency_sign": "¤",
+ "regions": [],
+ "paper": "Letter",
+ "sources_checked": "2026-11-12",
+ "disclaimer": "Test pack. Numbers are deliberately different from the ru pack."
+}

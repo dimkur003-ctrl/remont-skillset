@@ -1,0 +1,396 @@
+{
+ "paper": {
+  "name": "A3",
+  "w": 420,
+  "h": 297,
+  "margins": {"left": 20, "top": 5, "right": 5, "bottom": 5}
+ },
+ "layout": {
+  "panel": 104,
+  "title": 6.0,
+  "text": 2.6,
+  "dim": 2.3,
+  "small": 2.1,
+  "plan_margin": 21
+ },
+ "font": "Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif",
+ "scales": [20, 25, 40, 50, 75, 100, 150, 200],
+ "format": {
+  "decimal": ",",
+  "date": "%d.%m.%Y",
+  "scale": "М 1:{n}",
+  "area": "{v} м²",
+  "size2": "{w}×{d}",
+  "size3": "{w}×{d}×{h}",
+  "percent": "{v} %",
+  "sheet_no": "{n}",
+  "more_rows": "… ещё {n}, см. лист {sheet}",
+  "more_rows_plain": "… ещё {n}"
+ },
+ "marks": {
+  "h": "h={v}",
+  "ceiling": "H={v}",
+  "sill": "hп={v}",
+  "window_h": "hо={v}",
+  "door_h": "hдв={v}",
+  "count": "×{n}",
+  "group": "Гр.{n}",
+  "thickness": "t={v}",
+  "unconfirmed": "?"
+ },
+ "colors": {
+  "ink": "#1c1c1c",
+  "bearing": "#4d4d4d",
+  "partition": "#c4c4c4",
+  "demolish": "#d62828",
+  "new": "#1f8a4c",
+  "infill": "#1f8a4c",
+  "dim": "#333333",
+  "ghost": "#b5b5b5",
+  "accent": "#b3261e",
+  "link": "#6a3fb5",
+  "heating": "#d1495b",
+  "riser_water": "#1f6fd1",
+  "riser_drain": "#6b4a2b",
+  "radiator": "#b3261e",
+  "panel": "#d62828",
+  "vent": "#555555",
+  "unconfirmed": "#e07b00",
+  "palette": ["#e9c46a", "#8ecae6", "#b7e4c7", "#f4a261", "#cdb4db", "#ffb4a2", "#a3b18a", "#90e0ef"],
+  "lines": ["#e76f51", "#2a9d8f", "#8338ec", "#e09f3e", "#3a86ff", "#d62828", "#588157", "#b5179e"]
+ },
+ "album": {
+  "title": "Альбом дизайн-проекта",
+  "file_title": "Альбом",
+  "order": ["cover", "survey", "demolition", "construction", "furniture", "doors", "plumbing",
+            "sockets", "lighting", "switches", "floor_heating", "floors", "ceilings", "wall_finish",
+            "t_rooms", "t_doors", "t_items", "t_finishes"]
+ },
+ "sheets": {
+  "cover": {"code": "ТЛ", "title": "Титульный лист и состав альбома"},
+  "survey": {
+   "code": "ОП", "title": "Обмерный план",
+   "notes": ["Размеры даны по внутренним граням стен, до отделки.",
+             "Высота потолка и высоты проёмов — от уровня пола на момент обмера.",
+             "Знаком «?» отмечены стены, положение или несущесть которых не подтверждены обмером или документом."]
+  },
+  "demolition": {
+   "code": "ДМ", "title": "План демонтажа",
+   "skip": "нет стен, проёмов, предметов и точек со статусом «под снос»",
+   "notes": ["Несущие стены, стояки и вентиляционные каналы не затрагивать.",
+             "Перед сносом убедиться, что в перегородке нет проводки и труб под напряжением и давлением.",
+             "Снос и перенос перегородок может требовать согласования перепланировки."]
+  },
+  "construction": {
+   "code": "МН", "title": "План возводимых перегородок",
+   "skip": "нет новых стен и новых или закладываемых проёмов",
+   "notes": ["Привязки новых перегородок даны от граней существующих стен до граней новых.",
+             "Размеры даны без учёта отделочных слоёв.",
+             "Высоту дверных проёмов уточнить по выбранным дверям до начала кладки."]
+  },
+  "furniture": {
+   "code": "МБ", "title": "План расстановки мебели",
+   "notes": ["Номер предмета на плане совпадает с его идентификатором в модели.",
+             "Треугольником отмечена лицевая сторона предмета.",
+             "Размеры предметов в таблице: ширина × глубина × высота."]
+  },
+  "doors": {
+   "code": "ДВ", "title": "План дверей",
+   "notes": ["Размеры проёмов уточнить после выбора производителя дверей.",
+             "Сторона петель определяется при взгляде со стороны, куда открывается полотно."]
+  },
+  "plumbing": {
+   "code": "СТ", "title": "План сантехники",
+   "notes": ["Привязки выводов даны от ближайшего угла помещения до оси вывода.",
+             "Высоты выводов — от уровня чистого пола до оси.",
+             "Высоты и межосевые расстояния сверить с паспортами выбранных приборов."]
+  },
+  "sockets": {
+   "code": "РЗ", "title": "План розеток и электровыводов",
+   "notes": ["Привязки даны от ближайшего угла помещения до оси рамки.",
+             "Высота установки — от уровня чистого пола до центра.",
+             "Знак «×N» — число постов в одной рамке."]
+  },
+  "lighting": {
+   "code": "СВ", "title": "План светильников",
+   "notes": ["Привязки светильников даны до чистовых стен.",
+             "Номер группы показывает, каким выключателем управляется светильник."]
+  },
+  "switches": {
+   "code": "ВК", "title": "План выключателей",
+   "notes": ["Линии связывают выключатель со светильниками его группы; это не трассы кабеля.",
+             "Высота установки — от уровня чистого пола до центра."]
+  },
+  "floor_heating": {
+   "code": "ТП", "title": "План тёплого пола",
+   "skip": "в помещениях не заданы зоны тёплого пола",
+   "notes": ["Под мебелью без ножек и сантехникой тёплый пол не укладывать.",
+             "Размеры зоны и привязки уточнить по раскладке мата или труб."]
+  },
+  "floors": {
+   "code": "ПЛ", "title": "План полов",
+   "notes": ["Площади даны по контуру помещения без запаса на подрезку.",
+             "Стык разных покрытий располагать под полотном закрытой двери."]
+  },
+  "ceilings": {
+   "code": "ПТ", "title": "План потолков",
+   "notes": ["Высота дана от уровня чистого пола до чистового потолка.",
+             "Площади даны без запаса."]
+  },
+  "wall_finish": {
+   "code": "ОС", "title": "План отделки стен",
+   "notes": ["Цветная линия вдоль стены показывает тип отделки.",
+             "Длина стен дана по периметру помещений без дверных проёмов."]
+  },
+  "t_rooms": {"code": "ЭП", "title": "Экспликация помещений"},
+  "t_doors": {"code": "ВД", "title": "Ведомость дверей", "skip": "в модели нет дверей и проёмов"},
+  "t_items": {"code": "ВП", "title": "Ведомость предметов", "skip": "таблица предметов целиком помещается на листе расстановки"},
+  "t_finishes": {
+   "code": "ВО", "title": "Сводная ведомость отделки",
+   "skip": "модуль подсчёта объёмов недоступен",
+   "notes": ["Чистое количество дано по геометрии модели; количество с запасом — для закупки."]
+  }
+ },
+ "stamp": {
+  "rows": [["project"], ["sheet_title"], ["code", "sheet_no", "sheets_total", "scale"], ["variant", "revision", "date"]],
+  "labels": {
+   "project": "Проект",
+   "sheet_title": "Лист",
+   "code": "Марка",
+   "sheet_no": "Лист №",
+   "sheets_total": "Листов",
+   "scale": "Масштаб",
+   "variant": "Вариант",
+   "revision": "Ревизия модели",
+   "date": "Дата"
+  },
+  "variants": {"as_is": "как есть"}
+ },
+ "legend": {
+  "title": "Условные обозначения",
+  "bearing": "Несущая стена",
+  "partition": "Перегородка",
+  "demolish_wall": "Перегородка под снос",
+  "new_wall": "Возводимая перегородка",
+  "infill": "Закладка проёма",
+  "demolish_opening": "Демонтируемая дверь или проём",
+  "new_opening": "Новый проём",
+  "remove_item": "Предмет на вывоз",
+  "remove_point": "Точка под демонтаж",
+  "window": "Окно",
+  "door": "Дверь и направление открывания",
+  "area": "Площадь помещения",
+  "ceiling": "Высота потолка",
+  "sill": "Высота подоконника от пола",
+  "window_h": "Высота окна",
+  "door_h": "Высота дверного проёма",
+  "h": "Высота от чистого пола",
+  "count": "Число постов в рамке",
+  "front": "Лицевая сторона предмета",
+  "item": "Предмет и его номер",
+  "unconfirmed": "Сведения о стене не подтверждены",
+  "link": "Связь выключателя и светильника",
+  "group": "Номер световой группы",
+  "heating_zone": "Зона тёплого пола",
+  "dim": "Размер в миллиметрах",
+  "door_mark": "Номер двери"
+ },
+ "notes": {
+  "title": "Примечания",
+  "general": ["Размеры на чертежах — в миллиметрах, площади — в квадратных метрах.",
+              "Перед началом работ размеры проверить по месту."]
+ },
+ "tables": {
+  "rooms": {
+   "title": "Экспликация помещений",
+   "columns": [{"key": "id", "title": "№", "w": 12, "align": "c"},
+               {"key": "name", "title": "Наименование", "w": 50},
+               {"key": "area", "title": "Площадь, м²", "w": 26, "align": "r"}],
+   "total": "Итого"
+  },
+  "rooms_full": {
+   "title": "Экспликация помещений",
+   "columns": [{"key": "id", "title": "№", "w": 16, "align": "c"},
+               {"key": "name", "title": "Наименование", "w": 70},
+               {"key": "area", "title": "Площадь, м²", "w": 32, "align": "r"},
+               {"key": "height", "title": "Высота, мм", "w": 30, "align": "r"},
+               {"key": "perimeter", "title": "Периметр, м", "w": 32, "align": "r"},
+               {"key": "floor", "title": "Пол", "w": 22, "align": "c"},
+               {"key": "walls", "title": "Стены", "w": 22, "align": "c"},
+               {"key": "ceiling", "title": "Потолок", "w": 22, "align": "c"}],
+   "total": "Итого"
+  },
+  "items": {
+   "title": "Предметы",
+   "columns": [{"key": "id", "title": "№", "w": 12, "align": "c"},
+               {"key": "name", "title": "Наименование", "w": 46},
+               {"key": "size", "title": "Ш×Г×В, мм", "w": 34, "align": "r"}]
+  },
+  "items_full": {
+   "title": "Ведомость предметов",
+   "columns": [{"key": "id", "title": "№", "w": 16, "align": "c"},
+               {"key": "name", "title": "Наименование", "w": 80},
+               {"key": "kind", "title": "Тип", "w": 60},
+               {"key": "room", "title": "Помещение", "w": 50},
+               {"key": "size", "title": "Ш×Г×В, мм", "w": 44, "align": "r"},
+               {"key": "status", "title": "Статус", "w": 34}]
+  },
+  "doors": {
+   "title": "Ведомость дверей",
+   "columns": [{"key": "id", "title": "№", "w": 10, "align": "c"},
+               {"key": "size", "title": "Проём Ш×В", "w": 24, "align": "c"},
+               {"key": "hinge", "title": "Петли", "w": 18},
+               {"key": "opens_to", "title": "Открывается в", "w": 36}]
+  },
+  "doors_full": {
+   "title": "Ведомость дверей",
+   "columns": [{"key": "id", "title": "№", "w": 16, "align": "c"},
+               {"key": "type", "title": "Тип", "w": 30},
+               {"key": "size", "title": "Проём Ш×В, мм", "w": 40, "align": "c"},
+               {"key": "wall_t", "title": "Толщина стены, мм", "w": 40, "align": "c"},
+               {"key": "hinge", "title": "Петли", "w": 30},
+               {"key": "opens_to", "title": "Открывается в", "w": 50},
+               {"key": "status", "title": "Статус", "w": 36},
+               {"key": "note", "title": "Примечание", "w": 50}]
+  },
+  "demolition": {
+   "title": "Демонтаж",
+   "columns": [{"key": "id", "title": "№", "w": 12, "align": "c"},
+               {"key": "name", "title": "Что", "w": 50},
+               {"key": "size", "title": "Размер, мм", "w": 30, "align": "r"}]
+  },
+  "construction": {
+   "title": "Возводимые перегородки и проёмы",
+   "columns": [{"key": "id", "title": "№", "w": 12, "align": "c"},
+               {"key": "name", "title": "Что", "w": 50},
+               {"key": "size", "title": "Размер, мм", "w": 30, "align": "r"}]
+  },
+  "points": {
+   "title": "Точки",
+   "columns": [{"key": "id", "title": "№", "w": 11, "align": "c"},
+               {"key": "name", "title": "Что", "w": 40},
+               {"key": "z", "title": "Высота", "w": 16, "align": "r"},
+               {"key": "for", "title": "Для", "w": 14, "align": "c"}]
+  },
+  "groups": {
+   "title": "Световые группы",
+   "columns": [{"key": "group", "title": "Группа", "w": 16, "align": "c"},
+               {"key": "switch", "title": "Выключатель", "w": 28, "align": "c"},
+               {"key": "lights", "title": "Светильники", "w": 34},
+               {"key": "count", "title": "Шт.", "w": 12, "align": "r"}]
+  },
+  "heating": {
+   "title": "Зоны тёплого пола",
+   "columns": [{"key": "room", "title": "Помещение", "w": 40},
+               {"key": "source", "title": "Тип", "w": 30},
+               {"key": "area", "title": "Площадь, м²", "w": 24, "align": "r"}],
+   "total": "Итого"
+  },
+  "floors": {
+   "title": "Напольные покрытия",
+   "columns": [{"key": "code", "title": "Код", "w": 12, "align": "c"},
+               {"key": "name", "title": "Покрытие", "w": 50},
+               {"key": "area", "title": "Площадь, м²", "w": 26, "align": "r"}],
+   "total": "Итого"
+  },
+  "ceilings": {
+   "title": "Потолки",
+   "columns": [{"key": "code", "title": "Код", "w": 12, "align": "c"},
+               {"key": "name", "title": "Тип потолка", "w": 50},
+               {"key": "area", "title": "Площадь, м²", "w": 26, "align": "r"}],
+   "total": "Итого"
+  },
+  "wall_finish": {
+   "title": "Отделка стен",
+   "columns": [{"key": "code", "title": "Код", "w": 12, "align": "c"},
+               {"key": "name", "title": "Отделка", "w": 50},
+               {"key": "length", "title": "Длина стен, м", "w": 26, "align": "r"}]
+  },
+  "contents": {
+   "title": "Состав альбома",
+   "columns": [{"key": "number", "title": "Лист", "w": 14, "align": "c"},
+               {"key": "code", "title": "Марка", "w": 16, "align": "c"},
+               {"key": "title", "title": "Наименование", "w": 90},
+               {"key": "note", "title": "Примечание", "w": 50}]
+  },
+  "skipped": {
+   "title": "Не вошли в альбом",
+   "columns": [{"key": "code", "title": "Марка", "w": 16, "align": "c"},
+               {"key": "title", "title": "Наименование", "w": 64},
+               {"key": "note", "title": "Причина", "w": 90}]
+  },
+  "finishes_total": {
+   "title": "Сводная ведомость отделки по материалам",
+   "columns": [{"key": "code", "title": "Код", "w": 16, "align": "c"},
+               {"key": "name", "title": "Материал", "w": 80},
+               {"key": "kind", "title": "Поверхность", "w": 34},
+               {"key": "rooms", "title": "Помещения", "w": 60},
+               {"key": "unit", "title": "Ед.", "w": 16, "align": "c"},
+               {"key": "net", "title": "Чистое кол-во", "w": 32, "align": "r"},
+               {"key": "waste", "title": "Запас", "w": 22, "align": "r"},
+               {"key": "gross", "title": "С запасом", "w": 32, "align": "r"}]
+  },
+  "finishes_rooms": {
+   "title": "Ведомость отделки по помещениям",
+   "columns": [{"key": "room", "title": "№", "w": 14, "align": "c"},
+               {"key": "room_name", "title": "Помещение", "w": 54},
+               {"key": "surface", "title": "Поверхность", "w": 34},
+               {"key": "code", "title": "Код", "w": 16, "align": "c"},
+               {"key": "name", "title": "Материал", "w": 76},
+               {"key": "unit", "title": "Ед.", "w": 16, "align": "c"},
+               {"key": "net", "title": "Чистое кол-во", "w": 32, "align": "r"},
+               {"key": "waste", "title": "Запас", "w": 22, "align": "r"},
+               {"key": "gross", "title": "С запасом", "w": 32, "align": "r"}]
+  }
+ },
+ "text": {
+  "hinge_left": "левые",
+  "hinge_right": "правые",
+  "hinge_none": "—",
+  "opens_out": "наружу",
+  "entrance": "входная",
+  "item_existing": "есть",
+  "item_new": "новый",
+  "item_remove": "на вывоз",
+  "status_existing": "существующий",
+  "status_new": "новый",
+  "status_demolish": "под снос",
+  "kind_floor": "пол",
+  "kind_wall": "стены",
+  "kind_ceiling": "потолок",
+  "kind_baseboard": "плинтус",
+  "heating_electric": "электрический",
+  "heating_water_own": "водяной, свой контур",
+  "heating_water_central": "водяной, от отопления",
+  "cover_area": "Общая площадь помещений",
+  "cover_rooms": "Помещений",
+  "cover_building": "Этаж",
+  "cover_model": "Модель",
+  "cover_disclaimer": "Важно",
+  "cover_unconfirmed": "В модели есть неподтверждённые сведения (допущения): {ids}. Их нужно проверить до начала работ.",
+  "no_quantities": "Сводная ведомость отделки не включена: модуль подсчёта объёмов недоступен.",
+  "continued": "{title} (продолжение, {n})",
+  "survey_base": "Обмерный план построен по базовой модели {file}, ревизия {rev}.",
+  "nav_title": "Листы",
+  "print_hint": "Чтобы сохранить PDF: «Печать» → «Сохранить как PDF», поля — «Нет», масштаб 100 %, формат {paper}."
+ },
+ "symbols": {
+  "socket": {"shape": "socket_arc", "color": "#1c1c1c"},
+  "socket_power": {"shape": "socket_arc", "color": "#1c1c1c", "fill": true},
+  "switch": {"shape": "switch_tick", "color": "#1c1c1c"},
+  "light_ceiling": {"shape": "light_cross", "color": "#c77700"},
+  "light_wall": {"shape": "light_half", "color": "#c77700"},
+  "light_strip": {"shape": "strip", "color": "#c77700"},
+  "water_cold": {"shape": "disc", "color": "#1f6fd1"},
+  "water_hot": {"shape": "disc", "color": "#d62828"},
+  "drain": {"shape": "ring", "color": "#6b4a2b"},
+  "gas": {"shape": "diamond", "color": "#c79a00", "fill": true},
+  "vent_out": {"shape": "square_x", "color": "#555555"},
+  "data": {"shape": "triangle", "color": "#1c1c1c", "fill": true},
+  "tv": {"shape": "letter", "color": "#1c1c1c", "text": "ТВ"},
+  "ac_indoor": {"shape": "letter", "color": "#1f6fd1", "text": "К"},
+  "ac_outdoor": {"shape": "letter", "color": "#1f6fd1", "text": "Кн"},
+  "floor_heating_sensor": {"shape": "ring", "color": "#d1495b"},
+  "thermostat": {"shape": "letter", "color": "#d1495b", "text": "t°"}
+ }
+}

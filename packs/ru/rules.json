@@ -1,0 +1,1824 @@
+{
+ "about": "Правила эргономики и строительных норм для России. Источник содержания — research/03-ergonomics.md, разделы 2 и 2.15.",
+ "units": {
+  "length": "mm",
+  "area": "m2",
+  "volume": "m3"
+ },
+ "confidence": {
+  "primary": "число сверено с текстом документа",
+  "secondary": "число взято из пересказа, первоисточник не открывался",
+  "memory": "число приведено по памяти или это экспертная практика без нормативного источника"
+ },
+ "levels": "min — жёсткая граница, recommended — мягкая. Правило с confidence не primary не даёт fail.",
+ "messages": {
+  "unverified": "норма не сверена с первоисточником",
+  "unverified_memory": "ориентир по памяти или из практики, с первоисточником не сверен",
+  "existing": "так было до ремонта",
+  "wall": "стена",
+  "flat": "квартира"
+ },
+ "rules": [
+  {
+   "id": "GEO-01",
+   "type": "inside",
+   "title": "Предмет стоит внутри своего помещения",
+   "severity": "safety",
+   "source": "геометрическая корректность плана, не норма",
+   "confidence": "primary",
+   "text": "{name} ({id}) выходит за контур помещения «{room}»"
+  },
+  {
+   "id": "GEO-02",
+   "type": "overlap",
+   "title": "Предметы не пересекаются",
+   "severity": "safety",
+   "params": {
+    "ignore_pairs": [
+     [
+      "chair",
+      "dining_table"
+     ],
+     [
+      "chair",
+      "desk"
+     ],
+     [
+      "office_chair",
+      "desk"
+     ],
+     [
+      "bench",
+      "dining_table"
+     ],
+     [
+      "sink_kitchen",
+      "kitchen_base"
+     ],
+     [
+      "stove",
+      "kitchen_base"
+     ],
+     [
+      "oven",
+      "kitchen_base"
+     ],
+     [
+      "dishwasher",
+      "kitchen_base"
+     ],
+     [
+      "washer",
+      "kitchen_base"
+     ],
+     [
+      "sink_kitchen",
+      "kitchen_island"
+     ],
+     [
+      "stove",
+      "kitchen_island"
+     ]
+    ]
+   },
+   "source": "геометрическая корректность плана, не норма",
+   "confidence": "primary",
+   "text": "{name} ({id}) пересекается с «{other_name}» ({other}) на {value}"
+  },
+  {
+   "id": "GEO-03",
+   "type": "passage",
+   "title": "В каждое помещение можно попасть от входной двери",
+   "severity": "safety",
+   "params": {
+    "any": true,
+    "targets": {
+     "rooms": "inside"
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "связность плана, не норма",
+   "confidence": "primary",
+   "text": "В помещение «{room}» нельзя попасть от входной двери: проход перекрыт мебелью или у помещения нет двери"
+  },
+  {
+   "id": "ROOM-01",
+   "type": "room_min",
+   "title": "Площадь общей комнаты",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "living"
+    ]
+   },
+   "params": {
+    "area": {
+     "min": 14,
+     "recommended": 16
+    },
+    "existing": "warn"
+   },
+   "source": "СП 54.13330.2022 п. 5.11; СП 31-107-2004 п. 6.1.6",
+   "confidence": "primary",
+   "max_level": "warn",
+   "note": "Норма свода правил: применимость п. 5.11 к существующим квартирам спорна, поэтому замечание не блокирует вариант.",
+   "text": "Площадь общей комнаты «{room}» — {value}, меньше {limit}: по своду правил 14 м² в однокомнатной квартире и 16 м² в остальных"
+  },
+  {
+   "id": "ROOM-02",
+   "type": "room_min",
+   "title": "Площадь спальни",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "kids"
+    ]
+   },
+   "params": {
+    "area": {
+     "min": 8,
+     "recommended": 10
+    },
+    "existing": "warn"
+   },
+   "source": "СП 54.13330.2022 п. 5.11; СП 31-107-2004 п. 6.1.8",
+   "confidence": "primary",
+   "max_level": "warn",
+   "note": "Норма свода правил: применимость п. 5.11 к существующим квартирам спорна.",
+   "text": "Площадь спальни «{room}» — {value}, меньше {limit}: по своду правил 8 м² на одного человека и 10 м² на двоих"
+  },
+  {
+   "id": "ROOM-03",
+   "type": "room_min",
+   "title": "Площадь кухни",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "kitchen"
+    ]
+   },
+   "params": {
+    "area": {
+     "min": 5,
+     "recommended": 8
+    },
+    "existing": "warn"
+   },
+   "source": "СП 54.13330.2022 п. 5.11; СП 31-107-2004 п. 6.1.11",
+   "confidence": "primary",
+   "max_level": "warn",
+   "note": "Норма свода правил: применимость п. 5.11 к существующим квартирам спорна.",
+   "text": "Площадь кухни «{room}» — {value}, меньше {limit}: по своду правил 8 м² в общем случае и 5 м² в однокомнатной квартире"
+  },
+  {
+   "id": "ROOM-04",
+   "type": "room_min",
+   "title": "Ширина общей комнаты",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "living"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 2800,
+     "recommended": 3200
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.9",
+   "confidence": "primary",
+   "text": "Ширина общей комнаты «{room}» — {value}, меньше {limit} (280 см при реконструкции, 320 см в новом доме)"
+  },
+  {
+   "id": "ROOM-05",
+   "type": "room_min",
+   "title": "Ширина спальни",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "kids"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 2250,
+     "recommended": 2400
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.9",
+   "confidence": "primary",
+   "text": "Ширина спальни «{room}» — {value}, меньше {limit} (225 см при реконструкции, 240 см в новом доме)"
+  },
+  {
+   "id": "ROOM-06",
+   "type": "room_min",
+   "title": "Ширина кухни",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "kitchen"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 1900,
+     "recommended": 2300
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Ширина кухни «{room}» — {value}, меньше {limit} (190 см для кухни в один ряд, 230 см для двухрядной или угловой)"
+  },
+  {
+   "id": "ROOM-07",
+   "type": "room_min",
+   "title": "Высота жилых комнат и кухни",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "living",
+     "bedroom",
+     "kids",
+     "study",
+     "kitchen_living",
+     "kitchen"
+    ]
+   },
+   "params": {
+    "height": {
+     "min": 2500
+    },
+    "existing": "warn"
+   },
+   "source": "ПП РФ от 28.01.2006 № 47, п. 22; СП 54.13330.2022 п. 5.12",
+   "confidence": "primary",
+   "text": "Высота помещения «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "ROOM-07B",
+   "type": "room_min",
+   "title": "Высота коридора и прихожей",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "hall",
+     "corridor"
+    ]
+   },
+   "params": {
+    "height": {
+     "min": 2100
+    },
+    "existing": "warn"
+   },
+   "source": "ПП РФ от 28.01.2006 № 47, п. 22",
+   "confidence": "primary",
+   "text": "Высота помещения «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "ROOM-08",
+   "type": "room_window",
+   "title": "Площадь окон к площади пола",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "living",
+     "bedroom",
+     "kids",
+     "study",
+     "kitchen_living",
+     "kitchen"
+    ]
+   },
+   "params": {
+    "presence": false,
+    "ratio": {
+     "min": 0.125
+    },
+    "existing": "warn"
+   },
+   "source": "ПП РФ от 28.01.2006 № 47, п. 25; СП 54.13330.2022 пп. 7.12–7.14",
+   "confidence": "primary",
+   "text": "В помещении «{room}» площадь окон относится к площади пола как {value}, нужно не меньше {limit} (1:8)"
+  },
+  {
+   "id": "HAL-01",
+   "type": "room_min",
+   "title": "Ширина прихожей",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "hall"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 1400
+    }
+   },
+   "source": "СП 31-107-2004 пп. 6.1.13, 6.1.17",
+   "confidence": "primary",
+   "text": "Ширина прихожей «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "HAL-06",
+   "type": "attr",
+   "title": "Глубина обувницы",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "shoe_rack"
+    ]
+   },
+   "params": {
+    "attr": "depth",
+    "at_least": {
+     "min": 320
+    }
+   },
+   "source": "ГОСТ 13025.1-85 п. 8, табл. 5",
+   "confidence": "primary",
+   "text": "{name} ({id}): глубина {value}, для обуви нужно не меньше {limit}"
+  },
+  {
+   "id": "HAL-07",
+   "type": "attr",
+   "title": "Высота вешалки",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "coat_rack"
+    ]
+   },
+   "params": {
+    "attr": "z_top",
+    "at_most": {
+     "min": 1900
+    }
+   },
+   "source": "ГОСТ 13025.1-85 пп. 2.2, 2.3",
+   "confidence": "primary",
+   "text": "{name} ({id}): верх на высоте {value}, крючки и штанга должны быть не выше {limit}"
+  },
+  {
+   "id": "HAL-09",
+   "type": "count",
+   "title": "Место, чтобы сесть и обуться",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "hall"
+    ]
+   },
+   "params": {
+    "kinds": [
+     "bench",
+     "chair",
+     "armchair"
+    ],
+    "at_least": {
+     "recommended": 1
+    }
+   },
+   "source": "экспертная практика, нормативного источника нет",
+   "confidence": "memory",
+   "text": "В прихожей «{room}» негде сесть, чтобы обуться: стоит предусмотреть банкетку или стул"
+  },
+  {
+   "id": "COR-01",
+   "type": "passage",
+   "title": "Проход от входа до жилых комнат",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "living",
+     "bedroom",
+     "kids",
+     "study",
+     "kitchen_living"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 850,
+     "recommended": 1000
+    },
+    "targets": {
+     "rooms": true
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Проход от входной двери до помещения «{room}» — {value}, меньше {limit} (85 см минимум, 100 см для пути в жилые комнаты)"
+  },
+  {
+   "id": "COR-01B",
+   "type": "passage",
+   "title": "Проход от входа до остальных помещений",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "kitchen",
+     "bath",
+     "wc",
+     "bath_combined",
+     "laundry",
+     "wardrobe",
+     "storage"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 850
+    },
+    "targets": {
+     "rooms": true
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Проход от входной двери до помещения «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "COR-06",
+   "type": "passage",
+   "title": "Проход к основным предметам",
+   "severity": "comfort",
+   "params": {
+    "width": {
+     "min": 500
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100,
+    "group_by_room": true,
+    "targets": {
+     "kinds": [
+      "bed",
+      "crib",
+      "sofa",
+      "wardrobe",
+      "desk",
+      "dining_table",
+      "kitchen_base",
+      "fridge",
+      "stove",
+      "sink_kitchen",
+      "toilet",
+      "bathtub",
+      "shower",
+      "sink_bath",
+      "washer"
+     ],
+     "access": "any"
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12 (проход между мебелью не уже 50 см)",
+   "confidence": "primary",
+   "text_room": "В помещении «{room}» ко всем основным предметам ведёт проход {value} при норме {limit}: узкое место — на входе в помещение",
+   "text": "К предмету «{name}» ({id}) от входной двери нет прохода шириной {limit}: самое узкое место — {value}"
+  },
+  {
+   "id": "DOR-01",
+   "type": "attr",
+   "title": "Ширина дверного проёма",
+   "severity": "comfort",
+   "params": {
+    "what": "openings",
+    "types": [
+     "door"
+    ],
+    "attr": "width",
+    "at_least": {
+     "min": 750
+    }
+   },
+   "source": "Approved Document M, vol. 1 (Англия), табл. 2.1",
+   "confidence": "primary",
+   "text": "Дверь {id}: проём {value}, уже {limit}; в свету будет ещё меньше"
+  },
+  {
+   "id": "DOR-03",
+   "type": "door_swing",
+   "title": "Дверь открывается свободно",
+   "severity": "safety",
+   "params": {
+    "check": [
+     "items",
+     "doors"
+    ]
+   },
+   "source": "NKBA Kitchen Planning Guidelines (по пересказу), G2; NKBA Bathroom Planning Guidelines (по пересказу), G2",
+   "confidence": "secondary",
+   "text": "Дверь {id} при открывании задевает «{other_name}» ({other})"
+  },
+  {
+   "id": "DOR-04",
+   "type": "door_direction",
+   "title": "Дверь санузла открывается наружу",
+   "severity": "safety",
+   "applies": {
+    "roles": [
+     "bath",
+     "wc",
+     "bath_combined"
+    ]
+   },
+   "params": {
+    "inward_clear": {
+     "min": 1200
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.14",
+   "confidence": "primary",
+   "text": "Дверь {id} открывается внутрь помещения «{room}», а до оборудования напротив {value}: нужно не меньше {limit} или открывание наружу"
+  },
+  {
+   "id": "DOR-05",
+   "type": "distance",
+   "title": "Мебель не вплотную к дверному проёму",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "bed",
+     "crib",
+     "wardrobe",
+     "dresser",
+     "nightstand",
+     "sofa",
+     "armchair",
+     "coffee_table",
+     "tv_stand",
+     "dining_table",
+     "desk",
+     "bookcase",
+     "kitchen_base",
+     "kitchen_island",
+     "fridge",
+     "stove",
+     "oven",
+     "dishwasher",
+     "washer",
+     "dryer",
+     "shoe_rack",
+     "bench",
+     "storage"
+    ]
+   },
+   "params": {
+    "to": {
+     "openings": [
+      "door",
+      "opening"
+     ]
+    },
+    "distance": {
+     "min": 100
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12",
+   "confidence": "primary",
+   "text": "{name} ({id}) стоит в {value} от дверного проёма {other}: нужно не меньше {limit}, а рядом с выключателем или розеткой — 25 см"
+  },
+  {
+   "id": "KIT-01",
+   "type": "triangle",
+   "title": "Рабочий треугольник кухни",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "kitchen",
+     "kitchen_living"
+    ]
+   },
+   "params": {
+    "kinds": [
+     "sink_kitchen",
+     "stove",
+     "fridge"
+    ],
+    "side": {
+     "min": 1220
+    },
+    "side_max": {
+     "min": 2740
+    },
+    "sum_max": {
+     "min": 7920
+    }
+   },
+   "source": "NKBA Kitchen Planning Guidelines (по пересказу), G3",
+   "confidence": "secondary",
+   "text": "Кухня «{room}»: рабочий треугольник «мойка — плита — холодильник» даёт {value} при норме {limit} (сторона 122–274 см, сумма до 792 см)"
+  },
+  {
+   "id": "KIT-03",
+   "type": "front_clear",
+   "title": "Проход перед кухонным фронтом",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "kitchen_base",
+     "stove",
+     "sink_kitchen",
+     "oven",
+     "dishwasher"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 1000,
+     "recommended": 1200
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "СП 31-107-2004 п. 6.1.12 — 100 см; Approved Document M, vol. 1 (Англия), п. 2.24b — 120 см",
+   "confidence": "primary",
+   "text": "Перед «{name}» ({id}) свободно {value}, для работы на кухне нужно не меньше {limit}; мешает {other_name} {other}"
+  },
+  {
+   "id": "KIT-04",
+   "type": "distance",
+   "title": "Расстояние между кухонным островом и фронтом",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "kitchen_island"
+    ]
+   },
+   "params": {
+    "to": {
+     "kinds": [
+      "kitchen_base",
+      "fridge",
+      "stove",
+      "oven"
+     ]
+    },
+    "distance": {
+     "min": 1000,
+     "recommended": 1200
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12 — 100 см; Нойферт, раздел «Кухни» — 120 см (по памяти)",
+   "confidence": {
+    "min": "primary",
+    "recommended": "memory"
+   },
+   "text": "Между «{name}» ({id}) и «{other_name}» ({other}) {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "KIT-05",
+   "type": "attr",
+   "title": "Высота столешницы",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "kitchen_base",
+     "kitchen_island"
+    ]
+   },
+   "params": {
+    "attr": "z_top",
+    "at_least": {
+     "min": 850
+    },
+    "at_most": {
+     "min": 900
+    }
+   },
+   "source": "ГОСТ 13025.1-85 п. 10, табл. 6",
+   "confidence": "primary",
+   "text": "{name} ({id}): высота столешницы {value}, по стандарту 85–90 см (подбирается по росту того, кто готовит)"
+  },
+  {
+   "id": "KIT-11",
+   "type": "near",
+   "title": "Посудомоечная машина рядом с мойкой",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "dishwasher"
+    ]
+   },
+   "params": {
+    "to": {
+     "kinds": [
+      "sink_kitchen"
+     ]
+    },
+    "distance": {
+     "min": 910
+    }
+   },
+   "source": "NKBA Kitchen Planning Guidelines (по пересказу), G13",
+   "confidence": "secondary",
+   "text": "{name} ({id}) стоит в {value} от мойки, удобно не дальше {limit}"
+  },
+  {
+   "id": "KIT-18",
+   "type": "front_clear",
+   "title": "Проход перед газовой плитой",
+   "severity": "safety",
+   "applies": {
+    "kinds": [
+     "stove"
+    ],
+    "when": {
+     "building.stove": [
+      "gas"
+     ]
+    }
+   },
+   "params": {
+    "depth": {
+     "min": 1000
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ]
+   },
+   "source": "СП 402.1325800.2018 п. 5.3",
+   "confidence": "primary",
+   "text": "Перед газовой плитой «{name}» ({id}) свободно {value}, нужно не меньше {limit} до противоположной стены"
+  },
+  {
+   "id": "KIT-18B",
+   "type": "room_min",
+   "title": "Высота и объём кухни с газовой плитой",
+   "severity": "safety",
+   "applies": {
+    "roles": [
+     "kitchen"
+    ],
+    "when": {
+     "building.stove": [
+      "gas"
+     ]
+    }
+   },
+   "params": {
+    "height": {
+     "min": 2200
+    },
+    "volume": {
+     "min": 8
+    }
+   },
+   "source": "СП 402.1325800.2018 пп. 5.1, 5.3",
+   "confidence": "primary",
+   "text": "Кухня «{room}» с газовой плитой: {value} при норме {limit} (высота от 220 см; объём от 8, 12 и 15 м³ при 2, 3 и 4 горелках)"
+  },
+  {
+   "id": "KIT-19",
+   "type": "placement",
+   "title": "Газовая плита стоит только в кухне",
+   "severity": "safety",
+   "applies": {
+    "kinds": [
+     "stove"
+    ],
+    "when": {
+     "building.stove": [
+      "gas"
+     ]
+    }
+   },
+   "params": {
+    "allowed_roles": [
+     "kitchen"
+    ]
+   },
+   "source": "СП 402.1325800.2018 п. 5.16",
+   "confidence": "primary",
+   "text": "Газовая плита «{name}» ({id}) стоит в помещении «{room}»: газовую плиту можно ставить только в отдельной кухне, в кухне-нише нельзя"
+  },
+  {
+   "id": "KIT-20",
+   "type": "distance",
+   "title": "Розетки и выключатели в стороне от газа",
+   "severity": "safety",
+   "applies": {
+    "when": {
+     "building.gas": true
+    }
+   },
+   "params": {
+    "from": {
+     "points": [
+      "socket",
+      "socket_power",
+      "switch"
+     ]
+    },
+    "to": {
+     "fixed": [
+      "gas_inlet"
+     ]
+    },
+    "distance": {
+     "min": 500
+    }
+   },
+   "source": "ПУЭ, 7-е изд., п. 7.1.50",
+   "confidence": "primary",
+   "text": "{name} ({id}) в {value} от газового ввода: розетки и выключатели ставят не ближе {limit} от газопровода"
+  },
+  {
+   "id": "KIT-21",
+   "type": "room_window",
+   "title": "Кухня без окна — только кухня-ниша",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "kitchen"
+    ]
+   },
+   "params": {
+    "presence": true
+   },
+   "source": "СП 54.13330.2022 пп. 3.1.17, 7.12, 9.11",
+   "confidence": "primary",
+   "max_level": "warn",
+   "note": "Условное правило: наличие электроплиты и вытяжки инструмент не видит, проверьте вручную.",
+   "text": "В кухне «{room}» нет окна: так можно только в кухне-нише с электроплитой и механической вытяжкой"
+  },
+  {
+   "id": "KIT-22",
+   "type": "count",
+   "title": "Вытяжной канал в кухне",
+   "severity": "safety",
+   "applies": {
+    "roles": [
+     "kitchen",
+     "kitchen_living"
+    ]
+   },
+   "params": {
+    "fixed": [
+     "vent"
+    ],
+    "points": [
+     "vent_out"
+    ],
+    "at_least": {
+     "min": 1
+    },
+    "unknown_if_none": true
+   },
+   "source": "СП 54.13330.2022 табл. 7.1, п. 9.11",
+   "confidence": "primary",
+   "text": "В кухне «{room}» нет вентканала или вывода вытяжки: кухне нужна собственная вытяжка"
+  },
+  {
+   "id": "DIN-05",
+   "type": "attr",
+   "title": "Длина обеденного стола",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "dining_table"
+    ]
+   },
+   "params": {
+    "attr": "length",
+    "at_least": {
+     "min": 1200
+    }
+   },
+   "source": "ГОСТ 13025.3-85 п. 2",
+   "confidence": "primary",
+   "text": "{name} ({id}): длина {value}, основной стол семьи — не короче {limit}"
+  },
+  {
+   "id": "DIN-07",
+   "type": "capacity",
+   "title": "Мест за столом хватает всей семье",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "dining_table"
+    ]
+   },
+   "params": {
+    "measure": "seats",
+    "per": "person",
+    "need": {
+     "min": 1
+    },
+    "seat_width": 600,
+    "side_clear": 600,
+    "ignore_kinds": [
+     "chair",
+     "office_chair",
+     "bench"
+    ]
+   },
+   "source": "СП 54.13330.2022 п. 3.1.18; место 60 см и отступ 60 см — СП 31-107-2004 п. 6.1.12",
+   "confidence": "primary",
+   "text": "За обеденным столом помещается {value}, а жильцов {limit}: считаются стороны стола, от которых до стены или мебели не меньше 60 см, по 60 см на человека"
+  },
+  {
+   "id": "LIV-01",
+   "type": "distance",
+   "title": "Зазор между диваном и журнальным столом",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "sofa",
+     "armchair"
+    ]
+   },
+   "params": {
+    "to": {
+     "kinds": [
+      "coffee_table"
+     ]
+    },
+    "distance": {
+     "min": 300,
+     "recommended": 400
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12 — 30 см; Panero, Zelnik — 40–46 см (по памяти)",
+   "confidence": {
+    "min": "primary",
+    "recommended": "memory"
+   },
+   "text": "Между «{name}» ({id}) и журнальным столом {other} {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "LIV-06",
+   "type": "passage",
+   "title": "Подход к окну в гостиной",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "living",
+     "kitchen_living"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 750,
+     "recommended": 910
+    },
+    "targets": {
+     "windows": true
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "Approved Document M, vol. 1 (Англия), п. 2.25a — 75 см (по аналогии со спальнями); NKBA Kitchen Planning Guidelines (по пересказу), G7 — 91 см",
+   "confidence": "secondary",
+   "text": "В помещении «{room}» к окну {id} нет свободного подхода шириной {limit}: самое узкое место — {value}"
+  },
+  {
+   "id": "LIV-08",
+   "type": "passthrough",
+   "title": "Общая комната не проходная",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "living"
+    ]
+   },
+   "params": {
+    "except_roles": [
+     "balcony",
+     "storage",
+     "wardrobe"
+    ]
+   },
+   "source": "СП 31-107-2004 п. 6.1.5; СП 54.13330.2022 п. 5.6",
+   "confidence": "primary",
+   "text": "Через общую комнату «{room}» лежит единственный путь в помещение «{other_name}»"
+  },
+  {
+   "id": "BED-01",
+   "type": "attr",
+   "title": "Размер спального места",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "bed"
+    ]
+   },
+   "params": {
+    "checks": [
+     {
+      "attr": "length",
+      "at_least": {
+       "min": 2000
+      }
+     },
+     {
+      "attr": "short",
+      "at_least": {
+       "min": 800
+      }
+     }
+    ]
+   },
+   "source": "СП 31-107-2004 п. 6.1.7",
+   "confidence": "primary",
+   "text": "{name} ({id}): {value}, спальное место на человека — не меньше 200×80 см"
+  },
+  {
+   "id": "BED-02",
+   "type": "side_clear",
+   "title": "Проход вдоль кровати",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "bed"
+    ]
+   },
+   "params": {
+    "gap": {
+     "min": 500,
+     "recommended": 700
+    },
+    "sides": 1,
+    "ignore_kinds": [
+     "nightstand"
+    ],
+    "headroom": 2100
+   },
+   "source": "СП 31-107-2004 п. 6.1.12 — 50 см; 60–70 см — экспертная оценка",
+   "confidence": {
+    "min": "primary",
+    "recommended": "memory"
+   },
+   "text": "Вдоль кровати «{name}» ({id}) проход {value}, нужно не меньше {limit} хотя бы с одной стороны"
+  },
+  {
+   "id": "BED-02D",
+   "type": "side_clear",
+   "title": "Проходы с обеих сторон двуспальной кровати",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "bed"
+    ],
+    "item": {
+     "width": {
+      "min": 1600
+     }
+    }
+   },
+   "params": {
+    "gap": {
+     "min": 500,
+     "recommended": 750
+    },
+    "sides": 2,
+    "ignore_kinds": [
+     "nightstand"
+    ],
+    "headroom": 2100
+   },
+   "source": "Approved Document M, vol. 1 (Англия), п. 2.25b — проходы с обеих сторон, 75 см; СП 31-107-2004 п. 6.1.12 — 50 см (составное правило)",
+   "confidence": "secondary",
+   "text": "У двуспальной кровати «{name}» ({id}) с одной из сторон проход {value}, нужно не меньше {limit} с обеих сторон"
+  },
+  {
+   "id": "BED-03",
+   "type": "distance",
+   "title": "Кровать не вплотную к окну",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "bed",
+     "crib"
+    ]
+   },
+   "params": {
+    "to": {
+     "openings": [
+      "window"
+     ]
+    },
+    "distance": {
+     "min": 500
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12",
+   "confidence": "primary",
+   "text": "Кровать «{name}» ({id}) стоит в {value} от окна {other}: от окна до торца кровати нужно не меньше {limit}, до длинной стороны — 70 см"
+  },
+  {
+   "id": "BED-05",
+   "type": "passage",
+   "title": "Подход к окну в спальне",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "kids"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 750
+    },
+    "targets": {
+     "windows": true
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "Approved Document M, vol. 1 (Англия), п. 2.25a",
+   "confidence": "primary",
+   "text": "В помещении «{room}» к окну {id} нет свободного подхода шириной {limit}: самое узкое место — {value}"
+  },
+  {
+   "id": "BED-06",
+   "type": "count",
+   "title": "Не больше двух спальных мест в комнате",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "kids"
+    ]
+   },
+   "params": {
+    "kinds": [
+     "bed",
+     "crib"
+    ],
+    "at_most": {
+     "min": 2
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.7",
+   "confidence": "primary",
+   "text": "В помещении «{room}» спальных мест {value}, по своду правил — не больше {limit} (кроме супружеской спальни)"
+  },
+  {
+   "id": "BED-07",
+   "type": "passthrough",
+   "title": "Спальня не проходная",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "kids"
+    ]
+   },
+   "params": {
+    "except_roles": [
+     "wardrobe",
+     "storage",
+     "balcony",
+     "bath",
+     "bath_combined",
+     "wc"
+    ]
+   },
+   "source": "СП 31-107-2004 п. 6.1.16",
+   "confidence": "primary",
+   "text": "Через спальню «{room}» лежит единственный путь в помещение «{other_name}»"
+  },
+  {
+   "id": "WRK-01",
+   "type": "attr",
+   "title": "Размер письменного стола",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "desk"
+    ]
+   },
+   "params": {
+    "checks": [
+     {
+      "attr": "width",
+      "at_least": {
+       "min": 800,
+       "recommended": 1200
+      }
+     },
+     {
+      "attr": "depth",
+      "at_least": {
+       "min": 500,
+       "recommended": 600
+      }
+     }
+    ]
+   },
+   "source": "ГОСТ 13025.3-85 табл. 2 — 80×50 см; 120×60 см — экспертная оценка",
+   "confidence": {
+    "min": "primary",
+    "recommended": "memory"
+   },
+   "text": "{name} ({id}): {value}, рабочая плоскость — не меньше 80×50 см, для ноутбука с монитором удобнее 120×60 см"
+  },
+  {
+   "id": "WRK-04",
+   "type": "near",
+   "title": "Рабочий стол у окна",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "desk"
+    ],
+    "roles": [
+     "living",
+     "bedroom",
+     "kids",
+     "study",
+     "kitchen_living"
+    ]
+   },
+   "params": {
+    "to": {
+     "openings": [
+      "window"
+     ]
+    },
+    "distance": {
+     "min": 1000
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.12",
+   "confidence": "primary",
+   "text": "{name} ({id}) стоит в {value} от окна, рабочее место должно быть не дальше {limit}"
+  },
+  {
+   "id": "WRK-05",
+   "type": "front_clear",
+   "title": "Место за рабочим креслом",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "desk"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 600,
+     "recommended": 800
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "по аналогии с СП 31-107-2004 п. 6.1.12; экспертная практика, нормативного источника нет",
+   "confidence": "memory",
+   "text": "За столом «{name}» ({id}) свободно {value}, чтобы отодвинуть кресло и встать, нужно не меньше {limit}"
+  },
+  {
+   "id": "BTH-01",
+   "type": "front_clear",
+   "title": "Свободная зона перед сантехникой",
+   "severity": "safety",
+   "applies": {
+    "kinds": [
+     "toilet",
+     "bidet",
+     "sink_bath",
+     "bathtub"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 530,
+     "recommended": 760
+    },
+    "headroom": 2100
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G4 (53 см — строительный код США, 76 см — рекомендация)",
+   "confidence": "secondary",
+   "text": "Перед «{name}» ({id}) свободно {value}, нужно не меньше {limit}; мешает {other_name} {other}"
+  },
+  {
+   "id": "BTH-02",
+   "type": "front_clear",
+   "title": "Свободная зона перед входом в душ",
+   "severity": "safety",
+   "applies": {
+    "kinds": [
+     "shower"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 610,
+     "recommended": 760
+    },
+    "headroom": 2100
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G4",
+   "confidence": "secondary",
+   "text": "Перед душем «{name}» ({id}) свободно {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "BTH-03",
+   "type": "side_clear",
+   "title": "От оси унитаза до стены или прибора",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "toilet",
+     "bidet"
+    ]
+   },
+   "params": {
+    "gap": {
+     "min": 380,
+     "recommended": 460
+    },
+    "sides": 2,
+    "from": "axis",
+    "headroom": 2100
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G20",
+   "confidence": "secondary",
+   "text": "От оси «{name}» ({id}) до ближайшей стены или прибора {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "BTH-04",
+   "type": "room_min",
+   "title": "Размеры отдельной уборной",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "wc"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 800
+    },
+    "length": {
+     "min": 1200
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Уборная «{room}»: {value}, нужно не меньше {limit} (ширина 80 см, глубина 120 см при двери наружу и 150 см при двери внутрь)"
+  },
+  {
+   "id": "BTH-05",
+   "type": "side_clear",
+   "title": "От оси раковины до стены или прибора",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "sink_bath"
+    ]
+   },
+   "params": {
+    "gap": {
+     "min": 380,
+     "recommended": 510
+    },
+    "sides": 2,
+    "from": "axis",
+    "headroom": 2100
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G5",
+   "confidence": "secondary",
+   "text": "От оси «{name}» ({id}) до ближайшей стены или прибора {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "BTH-08",
+   "type": "attr",
+   "title": "Размер душа",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "shower"
+    ]
+   },
+   "params": {
+    "attr": "short",
+    "at_least": {
+     "min": 760,
+     "recommended": 910
+    }
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G9",
+   "confidence": "secondary",
+   "text": "{name} ({id}): меньшая сторона {value}, нужно не меньше {limit}"
+  },
+  {
+   "id": "BTH-10",
+   "type": "room_min",
+   "title": "Ширина ванной комнаты",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bath"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 1500
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Ширина ванной «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "BTH-10B",
+   "type": "room_min",
+   "title": "Ширина совмещённого санузла",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "bath_combined"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 1700
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.13",
+   "confidence": "primary",
+   "text": "Ширина санузла «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "BTH-14",
+   "type": "distance",
+   "title": "Розетки и выключатели в стороне от душа",
+   "severity": "safety",
+   "applies": {
+    "roles": [
+     "bath",
+     "wc",
+     "bath_combined",
+     "laundry"
+    ]
+   },
+   "params": {
+    "from": {
+     "points": [
+      "socket",
+      "socket_power",
+      "switch"
+     ]
+    },
+    "to": {
+     "kinds": [
+      "shower"
+     ]
+    },
+    "distance": {
+     "min": 600
+    }
+   },
+   "source": "ПУЭ, 7-е изд., пп. 7.1.47, 7.1.48",
+   "confidence": "primary",
+   "note": "Расстояние считается до габарита душа, а не до его двери: проверка строже нормы.",
+   "text": "{name} ({id}) в {value} от душа {other}: розетки и выключатели ставят не ближе {limit} от дверного проёма душевой кабины"
+  },
+  {
+   "id": "BTH-16",
+   "type": "count",
+   "title": "Вытяжной канал в санузле",
+   "severity": "safety",
+   "applies": {
+    "roles": [
+     "bath",
+     "wc",
+     "bath_combined",
+     "laundry"
+    ]
+   },
+   "params": {
+    "fixed": [
+     "vent"
+    ],
+    "points": [
+     "vent_out"
+    ],
+    "at_least": {
+     "min": 1
+    },
+    "unknown_if_none": true
+   },
+   "source": "СП 54.13330.2022 табл. 7.1, п. 9.11",
+   "confidence": "primary",
+   "text": "В помещении «{room}» нет вентканала или вывода вытяжки: санузлу и постирочной нужна собственная вытяжка"
+  },
+  {
+   "id": "HGT-02",
+   "type": "attr",
+   "title": "Высота раковины",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "sink_bath"
+    ]
+   },
+   "params": {
+    "attr": "z_top",
+    "at_least": {
+     "min": 810
+    },
+    "at_most": {
+     "min": 1090
+    }
+   },
+   "source": "NKBA Bathroom Planning Guidelines (по пересказу), G7",
+   "confidence": "secondary",
+   "text": "{name} ({id}): верх на высоте {value}, обычный диапазон 81–109 см (подбирается по росту)"
+  },
+  {
+   "id": "HGT-03",
+   "type": "attr",
+   "title": "Высота выключателя",
+   "severity": "comfort",
+   "params": {
+    "what": "points",
+    "kinds": [
+     "switch"
+    ],
+    "attr": "z",
+    "at_most": {
+     "min": 1000,
+     "recommended": 900
+    }
+   },
+   "source": "ПУЭ, 7-е изд., п. 7.1.51 — до 100 см; 80–90 см — практика (по пересказу)",
+   "confidence": {
+    "min": "primary",
+    "recommended": "secondary"
+   },
+   "text": "{name} ({id}) на высоте {value}: выключатели ставят не выше {limit} от пола, обычно 80–90 см"
+  },
+  {
+   "id": "HGT-06",
+   "type": "attr",
+   "title": "Высота розеток в жилых комнатах",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "living",
+     "bedroom",
+     "kids",
+     "study",
+     "kitchen_living"
+    ],
+    "where": {
+     "item": null
+    }
+   },
+   "params": {
+    "what": "points",
+    "kinds": [
+     "socket"
+    ],
+    "attr": "z",
+    "at_most": {
+     "recommended": 300
+    }
+   },
+   "source": "российская практика (по пересказу)",
+   "confidence": "secondary",
+   "text": "{name} ({id}) на высоте {value}: обычные розетки в жилых комнатах ставят не выше {limit} от пола"
+  },
+  {
+   "id": "LAU-01",
+   "type": "placement",
+   "title": "Место стиральной машины",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "washer"
+    ]
+   },
+   "params": {
+    "allowed_roles": [
+     "bath",
+     "bath_combined",
+     "laundry",
+     "kitchen",
+     "kitchen_living"
+    ]
+   },
+   "source": "СП 31-107-2004 п. 6.1.14; СП 54.13330.2022 п. 5.7",
+   "confidence": "primary",
+   "text": "{name} ({id}) стоит в помещении «{room}»: стиральную машину ставят в ванной, совмещённом санузле, постирочной или на кухне"
+  },
+  {
+   "id": "LAU-04",
+   "type": "front_clear",
+   "title": "Свободная зона перед стиральной машиной",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "washer",
+     "dryer"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 760
+    },
+    "headroom": 2100
+   },
+   "source": "NKBA Kitchen Planning Guidelines (по пересказу), Access Standard к G6",
+   "confidence": "secondary",
+   "text": "Перед «{name}» ({id}) свободно {value}, для загрузки нужно не меньше {limit}"
+  },
+  {
+   "id": "STO-01",
+   "type": "capacity",
+   "title": "Фронт шкафов на человека",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe",
+     "storage"
+    ]
+   },
+   "params": {
+    "measure": "front_length",
+    "per": "person",
+    "need": {
+     "min": 800
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.17",
+   "confidence": "primary",
+   "text": "Шкафов в квартире {value} по фронту, на всех жильцов нужно не меньше {limit} (80 см шкафа глубиной 60 см на человека)"
+  },
+  {
+   "id": "STO-02",
+   "type": "capacity",
+   "title": "Встроенный шкаф или кладовая, 1–2 комнаты",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe",
+     "storage"
+    ],
+    "when": {
+     "flat.living_rooms": {
+      "max": 2
+     }
+    }
+   },
+   "params": {
+    "measure": "area",
+    "rooms": [
+     "storage",
+     "wardrobe"
+    ],
+    "need": {
+     "min": 0.6
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.17; СП 54.13330.2022 п. 5.3",
+   "confidence": "primary",
+   "text": "Под шкафы и кладовые отведено {value}, в квартире с одной-двумя комнатами нужно не меньше {limit}"
+  },
+  {
+   "id": "STO-02B",
+   "type": "capacity",
+   "title": "Встроенный шкаф или кладовая, 3–5 комнат",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe",
+     "storage"
+    ],
+    "when": {
+     "flat.living_rooms": {
+      "min": 3,
+      "max": 5
+     }
+    }
+   },
+   "params": {
+    "measure": "area",
+    "rooms": [
+     "storage",
+     "wardrobe"
+    ],
+    "need": {
+     "min": 1.0
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.17; СП 54.13330.2022 п. 5.3",
+   "confidence": "primary",
+   "text": "Под шкафы и кладовые отведено {value}, в квартире с тремя — пятью комнатами нужно не меньше {limit}"
+  },
+  {
+   "id": "STO-02C",
+   "type": "capacity",
+   "title": "Встроенный шкаф или кладовая, 6 комнат",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe",
+     "storage"
+    ],
+    "when": {
+     "flat.living_rooms": {
+      "min": 6
+     }
+    }
+   },
+   "params": {
+    "measure": "area",
+    "rooms": [
+     "storage",
+     "wardrobe"
+    ],
+    "need": {
+     "min": 1.5
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.1.17; СП 54.13330.2022 п. 5.3",
+   "confidence": "primary",
+   "text": "Под шкафы и кладовые отведено {value}, в шестикомнатной квартире нужно не меньше {limit}"
+  },
+  {
+   "id": "STO-04",
+   "type": "room_min",
+   "title": "Ширина гардеробной",
+   "severity": "comfort",
+   "applies": {
+    "roles": [
+     "wardrobe"
+    ]
+   },
+   "params": {
+    "width": {
+     "min": 1200
+    }
+   },
+   "source": "СП 31-107-2004 п. 6.2.3",
+   "confidence": "primary",
+   "text": "Ширина гардеробной «{room}» — {value}, меньше {limit}"
+  },
+  {
+   "id": "STO-05",
+   "type": "front_clear",
+   "title": "Проход перед шкафом",
+   "severity": "comfort",
+   "applies": {
+    "kinds": [
+     "wardrobe",
+     "dresser",
+     "storage",
+     "bookcase"
+    ]
+   },
+   "params": {
+    "depth": {
+     "min": 500,
+     "recommended": 700
+    },
+    "ignore_kinds": [
+     "chair",
+     "office_chair"
+    ],
+    "headroom": 2100
+   },
+   "source": "СП 31-107-2004 п. 6.1.12",
+   "confidence": "primary",
+   "text": "Перед «{name}» ({id}) свободно {value}, нужно не меньше {limit} (50 см для раздвижных дверей, 70 см для распашных дверей и ящиков); мешает {other_name} {other}"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "remont-project/0.1",
+ "name": "Выдуманная двухкомнатная квартира",
+ "stage": "survey",
+ "active_model": "apartment.json",
+ "pack": "ru",
+ "region": "ru-MOW"
+}

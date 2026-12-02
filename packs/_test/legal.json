@@ -1,0 +1,70 @@
+{
+ "about": "Synthetic legal rules for core tests.",
+ "messages": {
+  "unverified": "norm not verified",
+  "existing": "pre-existing",
+  "wall": "wall",
+  "flat": "flat"
+ },
+ "approval_scale": {
+  "0": {
+   "title": "No permit",
+   "text": "Finishes and furniture only.",
+   "source": "test pack"
+  },
+  "1": {
+   "title": "Notify after works",
+   "text": "Partitions may change.",
+   "source": "test pack"
+  },
+  "2": {
+   "title": "Permit before works",
+   "text": "Design and permit required.",
+   "source": "test pack"
+  },
+  "3": {
+   "title": "Forbidden",
+   "text": "Cannot be approved.",
+   "source": "test pack"
+  }
+ },
+ "rules": [
+  {
+   "id": "T-LAW-WALLS",
+   "type": "walls_changed",
+   "title": "Partition works need a notice",
+   "severity": "law",
+   "params": {
+    "layer": "partition",
+    "status": [
+     "demolish",
+     "new"
+    ]
+   },
+   "source": "test pack, clause 10",
+   "confidence": "primary",
+   "approval": 1,
+   "outcome": "notice",
+   "text": "Partition {id} is demolished or built"
+  },
+  {
+   "id": "T-LAW-WINDOW",
+   "type": "room_window",
+   "title": "Bedroom must have a window",
+   "severity": "law",
+   "applies": {
+    "roles": [
+     "bedroom",
+     "living"
+    ]
+   },
+   "params": {
+    "presence": true
+   },
+   "source": "test pack, clause 11",
+   "confidence": "primary",
+   "approval": 3,
+   "text": "{room} has no window"
+  }
+ ]
+}
